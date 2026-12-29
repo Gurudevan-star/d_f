@@ -1,0 +1,5 @@
+model_id,model_name,model_type,status,accuracy,precision,recall,f1,roc_auc,fpr,fnr,latency_ms
+dummy_majority,Majority Class Baseline (Dummy),baseline,EVALUATED,0.5,0.0,0.0,0.0,N/A,0.0,1.0,0.7
+logistic_regression,Logistic Regression (Scaled L2),linear,EVALUATED,1.0,1.0,1.0,1.0,1.0,0.0,0.0,10.71
+random_forest,Random Forest (100 Trees Baseline),ensemble_bagging,EVALUATED,1.0,1.0,1.0,1.0,1.0,0.0,0.0,179.64
+xgboost,XGBoost (Gradient Boosted Trees),ensemble_boosting,EVALUATED,1.0,1.0,1.0,1.0,1.0,0.0,0.0,58.5

@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <script>try{localStorage.setItem('dfir_theme','light');}catch(e){}</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SHAP Explainability Workstation | DFIR Forensic Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="http://127.0.0.1:5000/static/css/forensics.css">
+    <style>
+      .shap-bar-container { display: flex; align-items: center; width: 100%; height: 22px; background: rgba(255, 255, 255, 0.04); border-radius: 4px; overflow: hidden; position: relative; }
+      .shap-bar-positive { background: #ef4444; height: 100%; border-radius: 2px; }
+      .shap-bar-negative { background: #10b981; height: 100%; border-radius: 2px; }
+      .badge-verified { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); padding: 3px 8px; border-radius: 4px; font-weight: 600; font-size: 11px; }
+      .badge-warn { background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); padding: 3px 8px; border-radius: 4px; font-weight: 600; font-size: 11px; }
+    </style>
+  </head>
+  <body>
+    <!-- Top Bar -->
+    <header class="app-header">
+      <div class="top-bar-meta">
+        <div class="meta-group">
+          <span class="meta-badge pulse">LOCAL AIR-GAPPED WORKSTATION</span>
+          <span class="meta-badge">EXPLAINABLE AI (XAI)</span>
+          <span class="meta-badge">EXPLAINER: <strong>shap.TreeExplainer</strong></span>
+        </div>
+        <div class="meta-group">
+          <a href="/" class="meta-badge" style="color: var(--accent-primary); text-decoration: none;">&larr; Return to Workstation</a>
+          <span class="meta-badge" style="color: var(--threat-clean); border-color: var(--threat-clean-border);">STATUS: VERIFIED</span>
+        </div>
+      </div>
+
+      <div class="main-nav">
+        <div class="brand-container">
+          <div class="brand-logo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+              <polyline points="2 17 12 22 22 17"/>
+              <polyline points="2 12 12 17 22 12"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">
+              EXPLAINABLE AI (SHAP) FORENSIC WORKSTATION
+              <span class="brand-tag">RANDOM_FOREST</span>
+            </div>
+            <div class="brand-subtitle">Mathematically Validated Additive Feature Attribution [f(x) = &phi;<sub>0</sub> + &sum;&phi;<sub>i</sub>]</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <a href="/ml-comparison" class="btn btn-secondary btn-sm">Model Comparison</a>
+          <a href="/ml-ablation" class="btn btn-secondary btn-sm">Vector Ablation</a>
+          <a href="/viva-audit" class="btn btn-secondary btn-sm">Viva Safety Audit</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content" style="max-width: 1200px; margin: 0 auto; padding: 24px;">
+
+      <!-- Control Panel: Select Scenario & Model -->
+      <section class="card" style="margin-bottom: 24px;">
+        <form method="GET" action="/shap" style="display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 240px;">
+            <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase;">
+              Select Forensic Case Scenario
+            </label>
+            <select name="scenario" onchange="this.form.submit()" style="width: 100%; padding: 9px 12px; background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-subtle); border-radius: 6px; font-size: 13px;">
+              <option value="phishing_campaign" selected>Case #1: High-Severity Phishing Campaign (Credential Harvest)</option>
+              <option value="bank_impersonation" >Case #2: Urgent Financial Impersonation Lure</option>
+              <option value="legitimate_newsletter" >Case #3: Legitimate Corporate Newsletter (Authorized)</option>
+              <option value="benign_edge_case" >Case #4: Benign Edge Case (Mailing List Vendor)</option>
+            </select>
+          </div>
+
+          <div style="width: 220px;">
+            <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase;">
+              Active Classifier
+            </label>
+            <select name="model_type" onchange="this.form.submit()" style="width: 100%; padding: 9px 12px; background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-subtle); border-radius: 6px; font-size: 13px;">
+              <option value="random_forest" selected>Random Forest (100 Trees)</option>
+              <option value="xgboost" >XGBoost (Boosted Trees)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-sm">Inspect Live Attribution</button>
+        </form>
+      </section>
+
+      <!-- Prediction & Mathematical Verification Summary -->
+      <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 24px;">
+        <!-- Verdict Card -->
+        <div class="card">
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-subtle); letter-spacing: 0.5px;">Classification Prediction</div>
+          <div style="display: flex; align-items: baseline; gap: 12px; margin-top: 8px;">
+            <span style="font-size: 24px; font-weight: 800; color: #ef4444;">
+              Phishing
+            </span>
+            <span style="font-size: 14px; font-family: var(--font-mono); color: var(--text-muted);">
+              Risk Score: <strong>100/100</strong>
+            </span>
+          </div>
+          <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 10px;">
+            Model Probability: <code style="font-size: 12px;">1.0</code> &bull; Explaining: <strong>Random Forest Classifier (100 Trees Baseline)</strong>
+          </div>
+        </div>
+
+        <!-- Additive Proof Card -->
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div style="font-size: 11px; text-transform: uppercase; color: var(--text-subtle); letter-spacing: 0.5px;">SHAP Additive Property Verification</div>
+            
+              <span class="badge-verified">&check; RECONSTRUCTION VERIFIED</span>
+            
+          </div>
+          <div style="margin-top: 10px; font-size: 13px; font-family: var(--font-mono); color: var(--text-primary);">
+            f(x) = phi_0 + sum(phi_i)
+          </div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-top: 8px; line-height: 1.5;">
+            Baseline &phi;<sub>0</sub>: <code>0.4989</code> &bull; Reconstructed: <code>1.0</code> &bull; Discrepancy: <code>0.0</code>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHAP Contributions Table -->
+      <section class="card" style="margin-bottom: 24px;">
+        <h2 style="font-size: 16px; font-weight: 700; margin-bottom: 4px;">Live Feature Attribution Table</h2>
+        <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 16px;">
+          Shows exact Shapley contributions calculated via <code>shap.TreeExplainer</code>. 
+          Positive values increase threat prediction; negative values decrease threat prediction toward benign classification.
+        </p>
+
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+            <thead>
+              <tr style="border-bottom: 2px solid var(--border-subtle); text-align: left; color: var(--text-muted); font-size: 11.5px; text-transform: uppercase;">
+                <th style="padding: 10px 12px;">Forensic Feature</th>
+                <th style="padding: 10px 12px;">Telemetry Vector</th>
+                <th style="padding: 10px 12px;">Observed Value</th>
+                <th style="padding: 10px 12px;">SHAP Delta (&phi;<sub>i</sub>)</th>
+                <th style="padding: 10px 12px;">Scientific Interpretation</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
+                <td style="padding: 12px; font-weight: 600; font-family: var(--font-mono); font-size: 12.5px;">browser_risk_score</td>
+                <td style="padding: 12px; color: var(--text-muted); font-size: 12px;">Browser History</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">92.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono); font-weight: 700; color: #ef4444;">
+                  +0.194
+                </td>
+                <td style="padding: 12px; font-size: 12.5px; color: var(--text-muted); line-height: 1.4;">
+                  Feature &#39;browser_risk_score&#39; (value: 92.0) contributed positively (+0.194) toward the phishing risk prediction relative to baseline expectation.
+                </td>
+              </tr>
+              
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
+                <td style="padding: 12px; font-weight: 600; font-family: var(--font-mono); font-size: 12.5px;">url_risk</td>
+                <td style="padding: 12px; color: var(--text-muted); font-size: 12px;">URL / Website</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">95.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono); font-weight: 700; color: #ef4444;">
+                  +0.1103
+                </td>
+                <td style="padding: 12px; font-size: 12.5px; color: var(--text-muted); line-height: 1.4;">
+                  Feature &#39;url_risk&#39; (value: 95.0) contributed positively (+0.1103) toward the phishing risk prediction relative to baseline expectation.
+                </td>
+              </tr>
+              
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
+                <td style="padding: 12px; font-weight: 600; font-family: var(--font-mono); font-size: 12.5px;">domain_risk</td>
+                <td style="padding: 12px; color: var(--text-muted); font-size: 12px;">Browser / DNS</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">88.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono); font-weight: 700; color: #ef4444;">
+                  +0.1022
+                </td>
+                <td style="padding: 12px; font-size: 12.5px; color: var(--text-muted); line-height: 1.4;">
+                  Feature &#39;domain_risk&#39; (value: 88.0) contributed positively (+0.1022) toward the phishing risk prediction relative to baseline expectation.
+                </td>
+              </tr>
+              
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
+                <td style="padding: 12px; font-weight: 600; font-family: var(--font-mono); font-size: 12.5px;">number_of_suspicious_words</td>
+                <td style="padding: 12px; color: var(--text-muted); font-size: 12px;">NLP / Social Engineering</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">7.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono); font-weight: 700; color: #ef4444;">
+                  +0.0257
+                </td>
+                <td style="padding: 12px; font-size: 12.5px; color: var(--text-muted); line-height: 1.4;">
+                  Feature &#39;number_of_suspicious_words&#39; (value: 7.0) contributed positively (+0.0257) toward the phishing risk prediction relative to baseline expectation.
+                </td>
+              </tr>
+              
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
+                <td style="padding: 12px; font-weight: 600; font-family: var(--font-mono); font-size: 12.5px;">suspicious_network_indicator</td>
+                <td style="padding: 12px; color: var(--text-muted); font-size: 12px;">Network / NetFlow / DNS</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">1.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono); font-weight: 700; color: #ef4444;">
+                  +0.0192
+                </td>
+                <td style="padding: 12px; font-size: 12.5px; color: var(--text-muted); line-height: 1.4;">
+                  Feature &#39;suspicious_network_indicator&#39; (value: 1.0) contributed positively (+0.0192) toward the phishing risk prediction relative to baseline expectation.
+                </td>
+              </tr>
+              
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
+                <td style="padding: 12px; font-weight: 600; font-family: var(--font-mono); font-size: 12.5px;">dkim_result</td>
+                <td style="padding: 12px; color: var(--text-muted); font-size: 12px;">Email</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">0.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono); font-weight: 700; color: #ef4444;">
+                  +0.0169
+                </td>
+                <td style="padding: 12px; font-size: 12.5px; color: var(--text-muted); line-height: 1.4;">
+                  Feature &#39;dkim_result&#39; (value: 0.0) contributed positively (+0.0169) toward the phishing risk prediction relative to baseline expectation.
+                </td>
+              </tr>
+              
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
+                <td style="padding: 12px; font-weight: 600; font-family: var(--font-mono); font-size: 12.5px;">sender_domain_mismatch</td>
+                <td style="padding: 12px; color: var(--text-muted); font-size: 12px;">Email</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">1.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono); font-weight: 700; color: #ef4444;">
+                  +0.0163
+                </td>
+                <td style="padding: 12px; font-size: 12.5px; color: var(--text-muted); line-height: 1.4;">
+                  Feature &#39;sender_domain_mismatch&#39; (value: 1.0) contributed positively (+0.0163) toward the phishing risk prediction relative to baseline expectation.
+                </td>
+              </tr>
+              
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
+                <td style="padding: 12px; font-weight: 600; font-family: var(--font-mono); font-size: 12.5px;">reply_to_mismatch</td>
+                <td style="padding: 12px; color: var(--text-muted); font-size: 12px;">Email</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">1.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono); font-weight: 700; color: #ef4444;">
+                  +0.0108
+                </td>
+                <td style="padding: 12px; font-size: 12.5px; color: var(--text-muted); line-height: 1.4;">
+                  Feature &#39;reply_to_mismatch&#39; (value: 1.0) contributed positively (+0.0108) toward the phishing risk prediction relative to baseline expectation.
+                </td>
+              </tr>
+              
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
+                <td style="padding: 12px; font-weight: 600; font-family: var(--font-mono); font-size: 12.5px;">dmarc_result</td>
+                <td style="padding: 12px; color: var(--text-muted); font-size: 12px;">Email</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">0.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono); font-weight: 700; color: #ef4444;">
+                  +0.0041
+                </td>
+                <td style="padding: 12px; font-size: 12.5px; color: var(--text-muted); line-height: 1.4;">
+                  Feature &#39;dmarc_result&#39; (value: 0.0) contributed positively (+0.0041) toward the phishing risk prediction relative to baseline expectation.
+                </td>
+              </tr>
+              
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
+                <td style="padding: 12px; font-weight: 600; font-family: var(--font-mono); font-size: 12.5px;">spf_result</td>
+                <td style="padding: 12px; color: var(--text-muted); font-size: 12px;">Email</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">0.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono); font-weight: 700; color: #ef4444;">
+                  +0.001
+                </td>
+                <td style="padding: 12px; font-size: 12.5px; color: var(--text-muted); line-height: 1.4;">
+                  Feature &#39;spf_result&#39; (value: 0.0) contributed positively (+0.001) toward the phishing risk prediction relative to baseline expectation.
+                </td>
+              </tr>
+              
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
+                <td style="padding: 12px; font-weight: 600; font-family: var(--font-mono); font-size: 12.5px;">https</td>
+                <td style="padding: 12px; color: var(--text-muted); font-size: 12px;">URL / Website</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">1.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono); font-weight: 700; color: #ef4444;">
+                  +0.0004
+                </td>
+                <td style="padding: 12px; font-size: 12.5px; color: var(--text-muted); line-height: 1.4;">
+                  Feature &#39;https&#39; (value: 1.0) contributed positively (+0.0004) toward the phishing risk prediction relative to baseline expectation.
+                </td>
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Rule-Based Deterministic Observations (Separated from ML) -->
+      <section class="card" style="margin-bottom: 24px;">
+        <h2 style="font-size: 16px; font-weight: 700; margin-bottom: 6px;">Deterministic Forensic Rule Findings (Non-ML)</h2>
+        <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 12px;">
+          Separated from statistical machine-learning inference. Reflects concrete protocol, header, and socket rule violations.
+        </p>
+        <ul style="padding-left: 20px; font-size: 13px; line-height: 1.6; color: var(--text-primary); margin: 0;">
+          
+            <li>SPF validation failed (unauthorized sending IP / missing SPF record)</li>
+          
+            <li>DKIM digital signature failed verification</li>
+          
+            <li>DMARC domain policy alignment failed</li>
+          
+            <li>Reply-To header domain conflicts with From header domain</li>
+          
+            <li>Sender envelope domain conflicts with Return-Path domain</li>
+          
+            <li>High lexical URL risk score: 95/100</li>
+          
+            <li>High domain lexical/reputation risk score: 88/100</li>
+          
+            <li>NLP detected 7 urgency/coercion keywords</li>
+          
+            <li>Suspicious network telemetry: non-standard port or direct-IP host request detected</li>
+          
+            <li>High browser history forensic risk score: 92/100</li>
+          
+        </ul>
+      </section>
+
+      <!-- Academic Caveat -->
+      <section style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 18px; font-size: 12.5px; color: var(--text-muted); line-height: 1.6;">
+        <strong style="color: var(--text-primary);">Forensic Attribution Standard:</strong>
+        SHAP explains the statistical contribution of feature values within the internal tree ensemble representation. 
+        It does NOT assert physical causality or criminal perpetrator identification. Forensic examiners must corroborate 
+        feature attributions with bitstream-preserved evidence and deterministic correlation rules.
+      </section>
+
+    </main>
+  </body>
+</html>

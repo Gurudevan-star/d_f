@@ -1,0 +1,35 @@
+
+    <html>
+      <head>
+        <title>Forensic Investigation Report</title>
+        <style>
+          body { font-family: Arial; margin: 30px; background: #f5f7fb; color: #222; }
+          .card { background: white; border-radius: 10px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+          h1, h2 { color: #1d3557; }
+          .badge { background: #e63946; color: white; padding: 8px 16px; border-radius: 20px; display: inline-block; }
+        </style>
+      </head>
+      <body>
+        <div class="card">
+          <h1>AI-Based Browser and Email Forensics Report</h1>
+          <div class="badge">Prediction: Phishing</div>
+          <p><strong>Risk Score:</strong> 91/100</p>
+        </div>
+
+        <div class="card">
+          <h2>Reasons</h2>
+          <ul>
+            <li>DKIM signature validation failed (Message modified in transit)</li><li>DMARC policy alignment failed</li><li>Destination IP matches suspicious range</li><li>Direct IP address used instead of domain name</li><li>Originating mail server IP (45.33.11.9) flagged in suspicious subnet</li><li>Phishing keywords found: bank, verify</li><li>Reply-To address points to a different domain than sender</li><li>Request error: HTTPConnectionPool(host='45.33.11.9', port=80): Max retries exceeded with url: /login.php (Caused by NewConnectionError("HTTPConnection(host='45.33.11.9', port=80): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))</li><li>Risky domain keyword combination (bank-security-update.example.com)</li><li>SPF authentication failed (Sender IP not authorized)</li><li>Sender / Reply-To domain mismatch</li><li>Suspicious DNS lookup</li><li>Suspicious URL structure / pattern</li><li>Suspicious URL(s) detected in email body: https://login-verify-secure-bank.net/account/login</li><li>Suspicious host pattern</li><li>URL matches phishing lure patterns</li><li>Unencrypted HTTP protocol</li><li>Unencrypted HTTP traffic</li><li>Urgency & phishing keywords detected: urgent, verify, bank, suspended</li><li>Website uses HTTP instead of HTTPS</li><li>act now</li><li>bank</li><li>confirm</li><li>password</li><li>payment</li><li>suspended</li><li>urgent</li><li>verify</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Evidence Summary</h2>
+          <p><strong>Browser risk:</strong> 70</p>
+          <p><strong>Email risk:</strong> 100</p>
+          <p><strong>Network risk:</strong> 41.67</p>
+          <p><strong>Website risk:</strong> 65</p>
+        </div>
+      </body>
+    </html>
+    

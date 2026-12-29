@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% set active_page = "dashboard" %}
+
+{% block title %}Dashboard — Cyber Forensics Workstation{% endblock %}
+
+{% block breadcrumb %}
+  <span>Dashboard</span>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-page">
+  <!-- Welcome Header -->
+  <div class="dash-welcome">
+    <div>
+      <h1 class="dash-welcome-title">Welcome back, {{ username }}</h1>
+      <p class="dash-welcome-subtitle">Select a forensic tool below to begin your investigation.</p>
+    </div>
+    <div class="dash-welcome-meta">
+      <span class="meta-badge pulse">WORKSTATION ONLINE</span>
+    </div>
+  </div>
+
+  <!-- Tool Cards Grid -->
+  <div class="dash-tools-grid">
+    <!-- Email Forensics -->
+    <a href="/tools/email" class="dash-tool-card" id="dash-card-email">
+      <div class="dash-tool-icon dash-tool-icon-email">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+      </div>
+      <div class="dash-tool-content">
+        <h2 class="dash-tool-title">Email Forensics</h2>
+        <p class="dash-tool-desc">Analyze email headers, detect phishing, inspect SPF/DKIM/DMARC authentication, and scan attachments for threats.</p>
+      </div>
+      <div class="dash-tool-footer">
+        <span class="dash-tool-tag">RFC822 · Gmail · MBOX</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </div>
+    </a>
+
+    <!-- Browser Forensics -->
+    <a href="/tools/browser" class="dash-tool-card" id="dash-card-browser">
+      <div class="dash-tool-icon dash-tool-icon-browser">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+      </div>
+      <div class="dash-tool-content">
+        <h2 class="dash-tool-title">Browser Forensics</h2>
+        <p class="dash-tool-desc">Extract and analyze browsing history from Chrome, Edge, Firefox, and Brave. Detect suspicious domains and credential leaks.</p>
+      </div>
+      <div class="dash-tool-footer">
+        <span class="dash-tool-tag">Chrome · Edge · Firefox</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </div>
+    </a>
+
+    <!-- URL Scanner -->
+    <a href="/tools/url-scanner" class="dash-tool-card" id="dash-card-url">
+      <div class="dash-tool-icon dash-tool-icon-url">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+        </svg>
+      </div>
+      <div class="dash-tool-content">
+        <h2 class="dash-tool-title">URL Scanner</h2>
+        <p class="dash-tool-desc">Scan any URL for phishing indicators with AI-powered analysis, SSL validation, and credential harvesting detection.</p>
+      </div>
+      <div class="dash-tool-footer">
+        <span class="dash-tool-tag">Live Scan · AI/ML</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </div>
+    </a>
+  </div>
+
+  <!-- System Info Strip -->
+  <div class="dash-info-strip">
+    <div class="dash-info-card">
+      <div class="dash-info-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="dash-info-label">Security Mode</div>
+        <div class="dash-info-value">Air-Gapped Local</div>
+      </div>
+    </div>
+    <div class="dash-info-card">
+      <div class="dash-info-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>
+        </svg>
+      </div>
+      <div>
+        <div class="dash-info-label">AI Engine</div>
+        <div class="dash-info-value">RandomForest Classifier</div>
+      </div>
+    </div>
+    <div class="dash-info-card">
+      <div class="dash-info-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+      </div>
+      <div>
+        <div class="dash-info-label">Analysis Vectors</div>
+        <div class="dash-info-value">Email · Browser · URL</div>
+      </div>
+    </div>
+    <div class="dash-info-card">
+      <div class="dash-info-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+      </div>
+      <div>
+        <div class="dash-info-label">Session Started</div>
+        <div class="dash-info-value" id="session-start-time">—</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const el = document.getElementById('session-start-time');
+    if (el) {
+      el.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+  });
+</script>
+{% endblock %}

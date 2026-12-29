@@ -1,0 +1,16 @@
+From: security-alert@bank-update.net
+To: student@example.com
+Subject: Urgent: Verify your account immediately
+Reply-To: support@secure-account-login.net
+Return-Path: <bounce@bank-update.net>
+Received: from mail.bank-update.net (mail.bank-update.net [45.33.11.9])
+Authentication-Results: spf=fail smtp.mailfrom=bank-update.net; dkim=fail; dmarc=fail
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Urgent action required. Your bank account has been suspended.
+Verify your account immediately to avoid service interruption.
+Click the secure link below to confirm your password and payment details.
+https://login-verify-secure-bank.net/account/login
+
+If you do not act now, your account will be locked.

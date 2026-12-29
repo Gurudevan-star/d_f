@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+{% set active_page = "url" %}
+
+{% block title %}URL Scan Report — Cyber Forensics Workstation{% endblock %}
+
+{% block breadcrumb %}
+  <a href="/dashboard" class="breadcrumb-link">Dashboard</a>
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+  <a href="/tools/url-scanner" class="breadcrumb-link">URL Scanner</a>
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+  <span>Scan Report</span>
+{% endblock %}
+
+{% block content %}
+      <!-- Verdict -->
+      <section class="verdict-cockpit">
+        <div class="verdict-hero-card {{ verdict_class }}">
+          <div>
+            <div class="hero-meta-label">Threat Classification</div>
+            <div class="verdict-headline {{ verdict_class }}">
+              {% if verdict_class == 'phishing' %}
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              {% elif verdict_class == 'suspicious' %}
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              {% else %}
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              {% endif %}
+              <span>{{ verdict }} VERDICT</span>
+            </div>
+            <div class="verdict-summary-text" style="font-family: var(--font-mono); font-size: 12.5px; color: var(--accent-primary); word-break: break-all;">
+              {{ scanned_url }}
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 16px;">
+            <div class="verdict-source-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              Domain: <strong>{{ domain }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="threat-gauge-card">
+          <div class="hero-meta-label">Risk Score</div>
+          <div class="gauge-score-display {{ verdict_class }}">
+            {{ risk_score }}<span style="font-size: 20px; color: var(--text-subtle); font-weight: 500;">/100</span>
+          </div>
+          <div class="gauge-bar-track">
+            <div class="gauge-bar-fill {{ verdict_class }}" style="width: {{ risk_score }}%;"></div>
+          </div>
+          <span style="font-size: 11px; font-family: var(--font-mono); color: var(--text-muted);">
+            {% if risk_score >= 60 %}HIGH RISK{% elif risk_score >= 30 %}SUSPICIOUS{% else %}SAFE{% endif %}
+          </span>
+        </div>
+      </section>
+
+      <!-- URL Details -->
+      <section class="dossier-section">
+        <div class="dossier-section-header">
+          <div class="dossier-section-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            Scan Details
+          </div>
+          <button onclick="copyToClipboard('{{ scanned_url }}', 'URL')" class="btn btn-secondary btn-sm">Copy URL</button>
+        </div>
+
+        <div class="kv-grid">
+          <div class="kv-item">
+            <div class="kv-label">Protocol Security</div>
+            <div class="kv-value">
+              {% if is_https %}
+                <span class="status-pill safe">HTTPS (Encrypted)</span>
+              {% else %}
+                <span class="status-pill phishing">HTTP (Insecure)</span>
+              {% endif %}
+            </div>
+          </div>
+          <div class="kv-item">
+            <div class="kv-label">HTTP Response</div>
+            <div class="kv-value">
+              {% if status_code == 200 %}<span class="status-pill safe">200 OK</span>
+              {% elif status_code == 0 %}<span class="status-pill phishing">UNREACHABLE</span>
+              {% else %}<span class="status-pill suspicious">HTTP {{ status_code }}</span>{% endif %}
+            </div>
+          </div>
+          <div class="kv-item">
+            <div class="kv-label">Page Title</div>
+            <div class="kv-value" style="font-family: var(--font-sans);">{{ page_title or 'None' }}</div>
+          </div>
+          <div class="kv-item">
+            <div class="kv-label">Login Form Detected</div>
+            <div class="kv-value">
+              {% if login_form %}<span class="status-pill phishing">YES — Credential Harvester</span>
+              {% else %}<span class="status-pill safe">No</span>{% endif %}
+            </div>
+          </div>
+          <div class="kv-item">
+            <div class="kv-label">Redirections</div>
+            <div class="kv-value">
+              {% if redirects > 1 %}<span class="status-pill phishing">{{ redirects }} Hops</span>
+              {% elif redirects == 1 %}<span class="status-pill suspicious">1 Hop</span>
+              {% else %}<span class="status-pill safe">Direct</span>{% endif %}
+            </div>
+          </div>
+          <div class="kv-item">
+            <div class="kv-label">Suspicious URL Structure</div>
+            <div class="kv-value">
+              {% if suspicious_structure %}<span class="status-pill phishing">YES</span>
+              {% else %}<span class="status-pill safe">Standard</span>{% endif %}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI Classifier -->
+      <section class="dossier-section">
+        <div class="dossier-section-header">
+          <div class="dossier-section-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+            AI Classification
+          </div>
+          <span style="font-size: 11px; font-family: var(--font-mono); color: var(--text-subtle);">{{ model_name }}</span>
+        </div>
+
+        <div class="auth-status-grid">
+          <div class="auth-card">
+            <div class="auth-card-title">Model</div>
+            <span class="auth-badge pass">{{ model_name }}</span>
+          </div>
+          <div class="auth-card">
+            <div class="auth-card-title">Prediction</div>
+            <span class="auth-badge {% if ai_prediction == 'Phishing' %}fail{% elif ai_prediction == 'Suspicious' %}medium{% else %}pass{% endif %}">{{ ai_prediction|upper }}</span>
+          </div>
+          <div class="auth-card">
+            <div class="auth-card-title">Risk Score</div>
+            <span class="auth-badge {% if ai_risk_score >= 60 %}fail{% else %}pass{% endif %}">{{ ai_risk_score }} / 100</span>
+          </div>
+          <div class="auth-card">
+            <div class="auth-card-title">Confidence</div>
+            <span class="auth-badge pass">{{ ai_confidence }}%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Indicators -->
+      <section class="dossier-section">
+        <div class="dossier-section-header">
+          <div class="dossier-section-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Threat Indicators
+          </div>
+        </div>
+        <div class="indicator-list">
+          {% if reasons %}
+            {% for r in reasons %}
+              <div class="indicator-row threat">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:1px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <div><strong>{{ r }}</strong></div>
+              </div>
+            {% endfor %}
+          {% else %}
+            <div class="indicator-row clean">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:1px;"><polyline points="20 6 9 17 4 12"/></svg>
+              <div>No threat indicators detected.</div>
+            </div>
+          {% endif %}
+        </div>
+      </section>
+
+      {% if nlp_words %}
+      <section class="dossier-section">
+        <div class="dossier-section-header">
+          <div class="dossier-section-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+            Suspicious Keywords ({{ nlp_words|length }})
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          {% for word in nlp_words %}
+            <span class="status-pill phishing" style="font-size: 12px; padding: 4px 10px;">{{ word }}</span>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+
+      {% if error %}
+      <section class="dossier-section">
+        <div class="dossier-section-header">
+          <div class="dossier-section-title" style="color: var(--threat-medium);">Connection Note</div>
+        </div>
+        <div class="indicator-row suspicious"><div>{{ error }}</div></div>
+      </section>
+      {% endif %}
+
+      <!-- Actions -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-subtle); flex-wrap: wrap; gap: 12px;">
+        <a href="/tools/url-scanner" class="btn btn-secondary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          New Scan
+        </a>
+        <button onclick="window.print()" class="btn btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Print Report
+        </button>
+      </div>
+{% endblock %}

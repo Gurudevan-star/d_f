@@ -1,0 +1,72 @@
+<resources>
+    <!-- App Branding -->
+    <string name="app_name">CyberSafe</string>
+    <string name="tagline">Offline Scam &amp; Phishing Warning Assistant</string>
+
+    <!-- Home Screen -->
+    <string name="welcome_headline">Check Suspicious Links &amp; Messages</string>
+    <string name="welcome_subhead">Paste any message or link to check for scam patterns. Everything runs on your phone with zero internet access.</string>
+    <string name="input_label">Suspicious Link or Message</string>
+    <string name="input_placeholder">e.g., https://secure-bank-login.xyz or \'Urgent: electricity power cut tonight...\'</string>
+    <string name="btn_paste">Paste</string>
+    <string name="btn_clear">Clear</string>
+    <string name="btn_check">Check for Warning Signs</string>
+    <string name="btn_check_another">Check Another Link or Message</string>
+    <string name="privacy_title">100% On-Device Privacy</string>
+    <string name="privacy_desc">No data leaves your phone. No analytics, no accounts, and no internet uploads.</string>
+
+    <!-- Verdict Screen -->
+    <string name="verdict_title">Result</string>
+    <string name="verdict_dangerous">Dangerous</string>
+    <string name="verdict_dangerous_sub">Do not open this link or reply.</string>
+    <string name="verdict_suspicious">Suspicious</string>
+    <string name="verdict_suspicious_sub">Be careful. Proceed with caution.</string>
+    <string name="verdict_clean">No warning signs found</string>
+    <string name="verdict_clean_sub">Still stay alert. Never share OTPs or PINs.</string>
+    <string name="verdict_invalid">Could Not Check</string>
+    <string name="verdict_invalid_sub">The input text was empty or unsupported.</string>
+
+    <!-- Reasoning & Advice Headers -->
+    <string name="reasons_title_dangerous">Why this is dangerous</string>
+    <string name="reasons_title_suspicious">Why this looks suspicious</string>
+    <string name="reasons_title_clean">Important safety reminders</string>
+    <string name="actions_title">What should you do right now?</string>
+    <string name="details_for_experts">Details for experts</string>
+
+    <!-- Common Safety Reasons -->
+    <string name="reason_ip_host">The link uses raw numbers instead of a real company website name.</string>
+    <string name="reason_brand_mismatch">This link claims to be a trusted brand but leads to an unofficial website.</string>
+    <string name="reason_otp_solicitation">The message asks for an OTP or PIN. Banks never ask for secret codes.</string>
+    <string name="reason_upi_fraud">In UPI, you never enter your PIN or scan a QR code to receive money.</string>
+    <string name="reason_electricity_threat">Electricity boards never send personal phone numbers for bill payments.</string>
+    <string name="reason_fake_kyc">Banks never threaten immediate account suspension over SMS links.</string>
+    <string name="reason_remote_access">Never install screen-sharing apps like AnyDesk on unknown instructions.</string>
+    <string name="reason_url_shortener">The link is shortened, concealing the true destination website.</string>
+    <string name="reason_clean_otp_reminder">Official banks and agencies never ask for passwords or OTPs over chat.</string>
+    <string name="reason_clean_https_reminder">A green padlock only encrypts the connection; it does not guarantee honesty.</string>
+
+    <!-- Action Next Steps -->
+    <string name="action_do_not_tap">Do not tap any link or download attachments.</string>
+    <string name="action_do_not_tap_sub">Delete this message immediately from your chats.</string>
+    <string name="action_never_share_otp">Never share OTP, PIN, or card details.</string>
+    <string name="action_never_share_otp_sub">Official organizations will never ask you for them.</string>
+    <string name="action_compromised_helpline">If you already shared banking details:</string>
+    <string name="action_compromised_helpline_sub">Call 1930 (Cyber Crime Helpline) or contact your bank immediately.</string>
+
+    <!-- Emergency & Reporting -->
+    <string name="btn_call_1930">Call 1930 Cyber Helpline</string>
+    <string name="btn_open_portal">Visit cybercrime.gov.in</string>
+    <string name="btn_share_report">Share Report</string>
+    <string name="btn_copy_sanitized">Copy Sanitized Report</string>
+
+    <!-- Daily Tips -->
+    <string name="daily_tip_header">Daily Safety Tip</string>
+    <string name="tip_1_title">Banks never ask for OTP</string>
+    <string name="tip_1_desc">No bank employee or police officer will ever ask you to disclose an OTP, password, or UPI PIN.</string>
+    <string name="tip_2_title">A padlock does not mean safe</string>
+    <string name="tip_2_desc">A green lock (HTTPS) only encrypts communication. Fraudulent websites also have green locks.</string>
+    <string name="tip_3_title">Receiving money needs no PIN</string>
+    <string name="tip_3_desc">You never enter your UPI PIN or scan a QR code to receive money. Entering your PIN sends money out.</string>
+    <string name="tip_4_title">Never install remote apps</string>
+    <string name="tip_4_desc">Apps like AnyDesk and TeamViewer let strangers see your phone screen and steal banking passwords.</string>
+</resources>

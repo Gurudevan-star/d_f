@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Technical DFIR Report - CASE-TEST-TECHREP</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0b0f19; color: #e2e8f0; margin: 0; padding: 40px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .header { border-bottom: 2px solid #38bdf8; padding-bottom: 20px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: flex-end; }
+    .header h1 { margin: 0; color: #f8fafc; font-size: 26px; }
+    .header .meta { color: #94a3b8; font-size: 13px; font-family: monospace; }
+    .card { background: #161e2e; border: 1px solid #283548; border-radius: 8px; padding: 24px; margin-bottom: 28px; }
+    .card h2 { color: #38bdf8; font-size: 18px; margin-top: 0; border-bottom: 1px solid #283548; padding-bottom: 10px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13.5px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #243042; }
+    th { background: #1f2a3d; color: #93c5fd; font-weight: 600; text-transform: uppercase; font-size: 11.5px; letter-spacing: 0.5px; }
+    .badge-verified { background: #065f46; color: #34d399; padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 11px; }
+    .badge-alert { background: #7f1d1d; color: #f87171; padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 11px; }
+    .timeline-item { border-left: 2px solid #38bdf8; padding-left: 18px; margin-bottom: 16px; position: relative; }
+    .timeline-item::before { content: ''; position: absolute; left: -6px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: #38bdf8; }
+    .timeline-ts { font-family: monospace; font-size: 12px; color: #38bdf8; }
+    .disclaimer-box { background: #1c1917; border-left: 4px solid #f59e0b; padding: 14px; margin-top: 20px; font-size: 12.5px; color: #d6d3d1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <div style="font-size: 11px; color: #38bdf8; letter-spacing: 1px; font-weight: bold; margin-bottom: 4px;">DIGITAL FORENSICS & INCIDENT RESPONSE DOSSIER</div>
+        <h1>Cross-Vector Cybercrime Evidence Report</h1>
+      </div>
+      <div class="meta">
+        <div>CASE ID: <strong>CASE-TEST-TECHREP</strong></div>
+        <div>REPORT GENERATED: 2026-12-29 19:19:45 UTC</div>
+        <div>STATUS: OPEN</div>
+      </div>
+    </div>
+
+    <!-- 1. Case Info -->
+    <div class="card">
+      <h2>1. Incident Overview & Case Registry</h2>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div><strong>Incident Category:</strong> Phishing</div>
+        <div><strong>Date Reported:</strong> 2026-12-29 19:19:45 UTC</div>
+      </div>
+      <p style="margin-top: 14px;"><strong>Incident Description:</strong><br>Technical report generation test</p>
+      
+    </div>
+
+    <!-- 2. Evidence Inventory & SHA-256 -->
+    <div class="card">
+      <h2>2. Evidence Custody & Cryptographic Hash Integrity</h2>
+      <p style="font-size: 13px; color: #94a3b8;">Original evidence preserved in immutable local vault; working copies analyzed.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Evidence ID</th>
+            <th>Filename</th>
+            <th>Original SHA-256 Bitstream Hash</th>
+            <th>Integrity Check</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan='4' style='text-align: center; color: #94a3b8;'>No evidence files cataloged in case.</td></tr>
+        </tbody>
+      </table>
+      <div class="disclaimer-box">
+        <strong>Integrity Verification Disclaimer:</strong> Cryptographic SHA-256 hashing confirms bitstream preservation between initial acquisition and report compilation. Hashing demonstrates file integrity checking; it does not by itself establish legal chain-of-custody admissibility.
+      </div>
+    </div>
+
+      <!-- 3. AI Assessment & SHAP -->
+    <div class="card">
+      <h2>3. AI-Assisted Assessment & Explainable AI (SHAP)</h2>
+      
+      <div style="display: flex; gap: 30px; margin-bottom: 16px; flex-wrap: wrap;">
+        <div><strong>Classification Verdict:</strong> <span style="font-size: 18px; font-weight: bold; color: #ef4444;">Phishing</span></div>
+        <div><strong>Composite Risk Score:</strong> <span style="font-size: 18px; font-weight: bold;">90/100</span></div>
+        <div><strong>Model Probability:</strong> <span style="font-size: 18px; font-family: monospace;">0.95</span></div>
+      </div>
+      <div style="background: rgba(15, 23, 42, 0.6); padding: 12px 14px; border-radius: 6px; border: 1px solid #334155; margin-bottom: 18px; font-size: 12px; line-height: 1.6;">
+        <div><strong>Active Model:</strong> RandomForest (Version: 1.0.0)</div>
+        <div><strong>Training Benchmark:</strong> <code>benchmark_forensic_dataset.csv</code> (200 balanced multi-vector samples)</div>
+        <div><strong>Feature Schema (11 Vectors):</strong> <code>https, spf_result, dkim_result, dmarc_result, url_risk, domain_risk, number_of_suspicious_words, reply_to_mismatch, sender_domain_mismatch, suspicious_network_indicator, browser_risk_score</code></div>
+        <div><strong>Mathematical Formulation:</strong> <code>f(x) = &phi;<sub>0</sub> + &sum;&phi;<sub>i</sub></code> &bull; <strong>Additive Verification:</strong> <span style="color: #10b981; font-weight: bold;">VERIFIED (Discrepancy &lt; 1e-3)</span></div>
+      </div>
+      
+
+      <h3 style="color: #93c5fd; font-size: 14px; margin-top: 18px;">Live SHAP Feature Attribution (TreeExplainer)</h3>
+      <p style="font-size: 12.5px; color: #94a3b8;">Shows mathematically computed contribution of each feature towards the phishing prediction relative to baseline expectation (0.5).</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Forensic Feature</th>
+            <th>Observed Value</th>
+            <th>SHAP Delta</th>
+            <th>Contribution Impact</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td><code>url_risk</code></td>
+              <td>85</td>
+              <td><span style="color: #ef4444; font-weight: bold;">+0.18</span></td>
+              <td>Increases Risk</td>
+            </tr>
+            
+            <tr>
+              <td><code>https</code></td>
+              <td>0</td>
+              <td><span style="color: #ef4444; font-weight: bold;">+0.12</span></td>
+              <td>Increases Risk</td>
+            </tr>
+            
+        </tbody>
+      </table>
+
+      <h3 style="color: #93c5fd; font-size: 14px; margin-top: 20px;">Rule/Feature-Based Forensic Reasoning</h3>
+      <ul>
+        <li>SPF authentication failed</li><li>Urgency language detected</li>
+      </ul>
+    </div>
+
+    <!-- 4. Cross-Artifact Correlation -->
+    <div class="card">
+      <h2>4. Cross-Artifact Correlation Matrix</h2>
+      <p style="font-size: 13px; color: #94a3b8;">Synthesizes relationships across Email, Browser history, Network flows, and DNS records.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Correlation ID</th>
+            <th>Rule Name</th>
+            <th>Correlated Entity</th>
+            <th>Evidence Linked</th>
+            <th>Forensic Significance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan='5' style='text-align: center; color: #94a3b8;'>No cross-artifact correlations observed.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 5. Timeline -->
+    <div class="card">
+      <h2>5. Incident Chronological Timeline</h2>
+      <p style="font-size: 13px; color: #94a3b8;">Strictly reconstructed from observed timestamps. Missing timestamps explicitly designated.</p>
+      <div style="margin-top: 20px;">
+        <p style='color: #94a3b8;'>No timestamped events available.</p>
+
+        
+      </div>
+    </div>
+
+    <!-- 6. Indicators of Compromise (IOCs) -->
+    <div class="card">
+      <h2>6. Extracted Indicators of Compromise (IOCs)</h2>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div>
+          <h4 style="color: #38bdf8; margin: 0 0 8px 0; font-size: 13px;">Domains & Hosts</h4>
+          <ul>
+            <li>None observed</li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="color: #38bdf8; margin: 0 0 8px 0; font-size: 13px;">IP Addresses</h4>
+          <ul>
+            <li>None observed</li>
+          </ul>
+        </div>
+      </div>
+      <div style="margin-top: 14px;">
+        <h4 style="color: #38bdf8; margin: 0 0 8px 0; font-size: 13px;">Observed URLs</h4>
+        <ul>
+          <li>None observed</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 7. Limitations & Sign-off -->
+    <div class="card">
+      <h2>7. Technical Limitations & Analyst Attestation</h2>
+      <ul style="font-size: 13px; line-height: 1.6; color: #94a3b8;">
+        <li><strong>AI Analytical Role:</strong> The AI assessment is an investigative decision-support tool. It detects probabilistic indicators and does not constitute absolute proof of criminal malice or attribution.</li>
+        <li><strong>Telemetry Completeness:</strong> Encrypted browser sessions or missing network flows may prevent detection of secondary payload downloads.</li>
+        <li><strong>Admissibility:</strong> This report records technical observations and file integrity verification; it does not replace formal legal testimony.</li>
+      </ul>
+      <div style="margin-top: 30px; display: flex; justify-content: space-between; border-top: 1px solid #283548; padding-top: 20px;">
+        <div>
+          <div>Lead Digital Forensics Investigator</div>
+          <div style="margin-top: 30px; font-family: monospace; color: #38bdf8;">[DIGITALLY SIGNED VIA LOCAL DFIR ENGINE]</div>
+        </div>
+        <div>
+          <div>Verification Timestamp</div>
+          <div style="margin-top: 30px; font-family: monospace; color: #94a3b8;">2026-12-29 19:19:45 UTC</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

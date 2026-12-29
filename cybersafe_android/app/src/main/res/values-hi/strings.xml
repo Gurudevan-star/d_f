@@ -1,0 +1,72 @@
+<resources>
+    <!-- App Branding -->
+    <string name="app_name">CyberSafe</string>
+    <string name="tagline">ऑफ़लाइन धोखाधड़ी और फ़िशिंग चेतावनी सहायक</string>
+
+    <!-- Home Screen -->
+    <string name="welcome_headline">संदिग्ध लिंक और संदेशों की जांच करें</string>
+    <string name="welcome_subhead">धोखाधड़ी के संकेतों की जांच के लिए कोई भी संदेश या लिंक पेस्ट करें। सब कुछ बिना इंटरनेट के आपके फ़ोन पर ही चलता है।</string>
+    <string name="input_label">संदिग्ध लिंक या संदेश</string>
+    <string name="input_placeholder">उदाहरण: https://secure-bank-login.xyz या \'अति आवश्यक: आज रात बिजली काट दी जाएगी...\'</string>
+    <string name="btn_paste">पेस्ट करें (Paste)</string>
+    <string name="btn_clear">साफ़ करें (Clear)</string>
+    <string name="btn_check">चेतावनी के संकेतों की जांच करें</string>
+    <string name="btn_check_another">दूसरा लिंक या संदेश जांचें</string>
+    <string name="privacy_title">100% केवल डिवाइस पर सुरक्षा</string>
+    <string name="privacy_desc">आपके फ़ोन से कोई भी डेटा बाहर नहीं जाता है। कोई विज्ञापन, खाता या इंटरनेट अपलोड नहीं।</string>
+
+    <!-- Verdict Screen -->
+    <string name="verdict_title">परिणाम</string>
+    <string name="verdict_dangerous">खतरनाक (Dangerous)</string>
+    <string name="verdict_dangerous_sub">इस लिंक को न खोलें और न ही कोई उत्तर दें।</string>
+    <string name="verdict_suspicious">संदिग्ध (Suspicious)</string>
+    <string name="verdict_suspicious_sub">सावधान रहें। सतर्कता के साथ आगे बढ़ें।</string>
+    <string name="verdict_clean">कोई चेतावनी संकेत नहीं मिला</string>
+    <string name="verdict_clean_sub">फिर भी सतर्क रहें। कभी भी OTP या PIN साझा न करें।</string>
+    <string name="verdict_invalid">जांच नहीं हो सकी</string>
+    <string name="verdict_invalid_sub">इनपुट खाली था या समर्थित नहीं है।</string>
+
+    <!-- Reasoning & Advice Headers -->
+    <string name="reasons_title_dangerous">यह खतरनाक क्यों है</string>
+    <string name="reasons_title_suspicious">यह संदिग्ध क्यों दिखता है</string>
+    <string name="reasons_title_clean">महत्वपूर्ण सुरक्षा नियम</string>
+    <string name="actions_title">अभी आपको क्या करना चाहिए?</string>
+    <string name="details_for_experts">विशेषज्ञ विवरण (तकनीकी जानकारी)</string>
+
+    <!-- Common Safety Reasons -->
+    <string name="reason_ip_host">यह लिंक कंपनी के असली नाम के बजाय सीधे नंबरों (IP) का उपयोग करता है।</string>
+    <string name="reason_brand_mismatch">यह लिंक किसी प्रसिद्ध बैंक या ब्रांड का दावा करता है लेकिन फ़र्ज़ी वेबसाइट पर ले जाता है।</string>
+    <string name="reason_otp_solicitation">संदेश में आपका OTP या PIN मांगा गया है। बैंक कभी भी गुप्त कोड नहीं मांगते।</string>
+    <string name="reason_upi_fraud">UPI में पैसे प्राप्त करने के लिए कभी भी PIN डालने या QR कोड स्कैन करने की आवश्यकता नहीं होती।</string>
+    <string name="reason_electricity_threat">बिजली विभाग कभी भी व्यक्तिगत मोबाइल नंबरों से बिजली काटने की धमकी नहीं भेजता।</string>
+    <string name="reason_fake_kyc">बैंक कभी भी SMS लिंक के माध्यम से खाता तुरंत बंद करने की धमकी नहीं देते।</string>
+    <string name="reason_remote_access">अज्ञात लोगों के कहने पर कभी भी AnyDesk या TeamViewer जैसे ऐप इंस्टॉल न करें।</string>
+    <string name="reason_url_shortener">लिंक छोटा (shortened) किया गया है, जो असली वेबसाइट को छुपाता है।</string>
+    <string name="reason_clean_otp_reminder">असली बैंक या एजेंसियां कभी भी चैट या कॉल पर पासवर्ड या OTP नहीं मांगते।</string>
+    <string name="reason_clean_https_reminder">ताले का निशान (HTTPS) केवल कनेक्शन सुरक्षित करता है; यह वेबसाइट के असली होने की गारंटी नहीं है।</string>
+
+    <!-- Action Next Steps -->
+    <string name="action_do_not_tap">किसी भी लिंक पर टैप न करें और फ़ाइलें डाउनलोड न करें।</string>
+    <string name="action_do_not_tap_sub">इस संदेश को तुरंत अपनी चैट से हटा दें।</string>
+    <string name="action_never_share_otp">कभी भी OTP, PIN या कार्ड विवरण साझा न करें।</string>
+    <string name="action_never_share_otp_sub">आधिकारिक संस्थाएं आपसे ये कभी नहीं मांगेंगी।</string>
+    <string name="action_compromised_helpline">यदि आपने पहले ही बैंक विवरण साझा कर दिया है:</string>
+    <string name="action_compromised_helpline_sub">तुरंत 1930 साइबर हेल्पलाइन पर कॉल करें या अपने बैंक से संपर्क करके खाता ब्लॉक करवाएं।</string>
+
+    <!-- Emergency & Reporting -->
+    <string name="btn_call_1930">1930 साइबर हेल्पलाइन पर कॉल करें</string>
+    <string name="btn_open_portal">cybercrime.gov.in पर जाएं</string>
+    <string name="btn_share_report">रिपोर्ट शेयर करें</string>
+    <string name="btn_copy_sanitized">सुरक्षित रिपोर्ट कॉपी करें</string>
+
+    <!-- Daily Tips -->
+    <string name="daily_tip_header">आज का सुरक्षा सुझाव</string>
+    <string name="tip_1_title">बैंक कभी भी OTP नहीं मांगते</string>
+    <string name="tip_1_desc">कोई भी बैंक कर्मचारी या पुलिस अधिकारी आपसे कभी भी OTP, पासवर्ड या UPI PIN नहीं पूछेगा।</string>
+    <string name="tip_2_title">ताले का निशान हमेशा सुरक्षित नहीं</string>
+    <string name="tip_2_desc">हरे ताले (HTTPS) का मतलब केवल डेटा एन्क्रिप्शन है। धोखाधड़ी वाली वेबसाइटों पर भी ताला हो सकता है।</string>
+    <string name="tip_3_title">पैसे प्राप्त करने के लिए PIN की जरूरत नहीं</string>
+    <string name="tip_3_desc">पैसे प्राप्त करने के लिए कभी भी PIN न डालें। PIN डालने से आपके खाते से पैसे कटते हैं।</string>
+    <string name="tip_4_title">स्क्रीन शेयरिंग ऐप से बचें</string>
+    <string name="tip_4_desc">AnyDesk और TeamViewer जैसे ऐप अजनबियों को आपकी स्क्रीन देखने और पासवर्ड चुराने की अनुमति देते हैं।</string>
+</resources>

@@ -1,0 +1,4 @@
+timestamp,src_ip,dst_ip,protocol,host,dns_query
+2026-08-01 10:02:14,192.168.1.105,8.8.8.8,DNS,login-verify-secure-bank.net,login-verify-secure-bank.net
+2026-08-01 10:02:15,192.168.1.105,45.33.11.9,HTTP,login-verify-secure-bank.net,
+2026-08-01 10:03:10,192.168.1.105,45.33.11.9,HTTPS,login-verify-secure-bank.net,

@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <script>try{localStorage.setItem('dfir_theme','light');}catch(e){}</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Threat Intelligence Dossier | DFIR Workstation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="http://127.0.0.1:5000/static/css/forensics.css">
+  </head>
+  <body>
+    <!-- Top System Bar -->
+    <header class="app-header">
+      <div class="top-bar-meta">
+        <div class="meta-group">
+          <span class="meta-badge pulse">LOCAL AIR-GAPPED WORKSTATION</span>
+          <span class="meta-badge">ENGINE: v2.4-DFIR</span>
+          <span class="meta-badge">MODE: <strong>SINGLE-VECTOR SCANNERS</strong></span>
+        </div>
+        <div class="meta-group">
+          <span id="sys-time-display" style="font-family: var(--font-mono); font-size: 11px;">2026-09-07 07:20:00 UTC</span>
+          <span class="meta-badge" style="color: var(--threat-clean); border-color: var(--threat-clean-border);">STATUS: OPERATIONAL</span>
+        </div>
+      </div>
+
+      <div class="main-nav">
+        <div class="brand-container">
+          <a href="/" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px;">
+            <div class="brand-logo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+            </div>
+            <div>
+              <div class="brand-title">
+                LIVE URL THREAT INTELLIGENCE DOSSIER
+                <span class="brand-tag">DEEP SCAN</span>
+              </div>
+              <div class="brand-subtitle">Automated Domain Entropy, Handshake Integrity, DOM Credential Sniffing & ML Classification</div>
+            </div>
+          </a>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" onclick="toggleTheme()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span>Dark Mode</span>
+          </button>
+
+          <a href="/" class="btn btn-secondary btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"/>
+              <polyline points="12 19 5 12 12 5"/>
+            </svg>
+            New Scan
+          </a>
+          <button onclick="window.print()" class="btn btn-primary btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"/>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+              <rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            Export Dossier
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      
+      <!-- Verdict Cockpit -->
+      <section class="verdict-cockpit">
+        <div class="verdict-hero-card suspicious">
+          <div>
+            <div class="hero-meta-label">Real-Time Threat Classification</div>
+            <div class="verdict-headline suspicious">
+              
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/>
+                  <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+              
+              <span>SUSPICIOUS VERDICT</span>
+            </div>
+            <div class="verdict-summary-text" style="font-family: var(--font-mono); font-size: 12.5px; color: var(--accent-primary); word-break: break-all;">
+              http://192.168.1.1/secure-bank-login/account-verification.php?client=9812
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 16px;">
+            <div class="verdict-source-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+              Extracted Domain: <strong>192.168.1.1</strong>
+            </div>
+
+            <div style="display: flex; gap: 6px;">
+              
+                <span class="meta-badge" style="color: var(--threat-clean); border-color: var(--threat-clean-border);">PASSIVE SCAN COMPLETE</span>
+              
+            </div>
+          </div>
+        </div>
+
+        <div class="threat-gauge-card">
+          <div class="hero-meta-label">Composite Risk Score</div>
+          <div class="gauge-score-display suspicious">
+            36<span style="font-size: 20px; color: var(--text-subtle); font-weight: 500;">/100</span>
+          </div>
+          <div class="gauge-bar-track">
+            <div class="gauge-bar-fill suspicious" style="width: 36%;"></div>
+          </div>
+          <span style="font-size: 11px; font-family: var(--font-mono); color: var(--text-muted);">
+            THREAT: SUSPICIOUS ANOMALY
+          </span>
+        </div>
+      </section>
+
+      <!-- URL Structural & Protocol Telemetry -->
+      <section class="dossier-section">
+        <div class="dossier-section-header">
+          <div class="dossier-section-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+              <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+              <line x1="6" y1="6" x2="6.01" y2="6"/>
+              <line x1="6" y1="18" x2="6.01" y2="18"/>
+            </svg>
+            Target Network & DOM Architecture Telemetry
+          </div>
+          <button onclick="copyToClipboard('http://192.168.1.1/secure-bank-login/account-verification.php?client=9812', 'Target URL')" class="btn btn-secondary btn-sm">Copy Target URI</button>
+        </div>
+
+        <div class="kv-grid">
+          <div class="kv-item">
+            <div class="kv-label">Protocol & Transport Security</div>
+            <div class="kv-value">
+              
+                <span class="status-pill phishing">HTTP INSECURE (Cleartext Transmission)</span>
+              
+            </div>
+          </div>
+
+          <div class="kv-item">
+            <div class="kv-label">HTTP Response Code</div>
+            <div class="kv-value">
+              
+                <span class="status-pill phishing">HOST UNREACHABLE / TIMEOUT</span>
+              
+            </div>
+          </div>
+
+          <div class="kv-item">
+            <div class="kv-label">Target Page Document Title</div>
+            <div class="kv-value" style="font-family: var(--font-sans);">Unavailable</div>
+          </div>
+
+          <div class="kv-item">
+            <div class="kv-label">Credential Ingestion Form Detected</div>
+            <div class="kv-value">
+              
+                <span class="status-pill safe">No Login Form Detected</span>
+              
+            </div>
+          </div>
+
+          <div class="kv-item">
+            <div class="kv-label">Redirection Hops</div>
+            <div class="kv-value">
+              
+                <span class="status-pill safe">0 Hops (Direct Destination)</span>
+              
+            </div>
+          </div>
+
+          <div class="kv-item">
+            <div class="kv-label">Suspicious URI Structure / Obfuscation</div>
+            <div class="kv-value">
+              
+                <span class="status-pill phishing">Anomalous (IP / Subdomain Stacking)</span>
+              
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Machine Learning Classifier Insights -->
+      <section class="dossier-section">
+        <div class="dossier-section-header">
+          <div class="dossier-section-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="4" width="16" height="16" rx="2" ry="2"/>
+              <rect x="9" y="9" width="6" height="6"/>
+              <line x1="9" y1="1" x2="9" y2="4"/>
+              <line x1="15" y1="1" x2="15" y2="4"/>
+              <line x1="9" y1="20" x2="9" y2="23"/>
+              <line x1="15" y1="20" x2="15" y2="23"/>
+              <line x1="20" y1="9" x2="23" y2="9"/>
+              <line x1="20" y1="14" x2="23" y2="14"/>
+              <line x1="1" y1="9" x2="4" y2="9"/>
+              <line x1="1" y1="14" x2="4" y2="14"/>
+            </svg>
+            Machine Learning Classifier Telemetry
+          </div>
+          <span style="font-size: 11px; font-family: var(--font-mono); color: var(--text-subtle);">MODEL: Random Forest Classifier (100 Trees Baseline)</span>
+        </div>
+
+        <div class="auth-status-grid">
+          <div class="auth-card">
+            <div class="auth-card-title">Classifier Model</div>
+            <span class="auth-badge pass">Random Forest Classifier (100 Trees Baseline)</span>
+          </div>
+          <div class="auth-card">
+            <div class="auth-card-title">Model Decision</div>
+            <span class="auth-badge pass">
+              SAFE
+            </span>
+          </div>
+          <div class="auth-card">
+            <div class="auth-card-title">Model Risk Index</div>
+            <span class="auth-badge pass">32 / 100</span>
+          </div>
+          <div class="auth-card">
+            <div class="auth-card-title">Statistical Confidence</div>
+            <span class="auth-badge pass">32%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Threat Indicators Breakdown -->
+      <section class="dossier-section">
+        <div class="dossier-section-header">
+          <div class="dossier-section-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            Key Threat Indicators & Heuristic Findings
+          </div>
+        </div>
+
+        <div class="indicator-list">
+          
+            
+              <div class="indicator-row threat">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <div><strong>Request error: HTTPConnectionPool(host=&#39;192.168.1.1&#39;, port=80): Max retries exceeded with url: /secure-bank-login/account-verification.php?client=9812 (Caused by ConnectTimeoutError(&lt;HTTPConnection(host=&#39;192.168.1.1&#39;, port=80) at 0x215fb51e900&gt;, &#39;Connection to 192.168.1.1 timed out. (connect timeout=10)&#39;))</strong></div>
+              </div>
+            
+              <div class="indicator-row threat">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <div><strong>Suspicious URL structure detected</strong></div>
+              </div>
+            
+              <div class="indicator-row threat">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <div><strong>URL matches phishing lure patterns</strong></div>
+              </div>
+            
+              <div class="indicator-row threat">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <div><strong>Website uses HTTP instead of HTTPS</strong></div>
+              </div>
+            
+          
+        </div>
+      </section>
+
+      <!-- NLP Page Token Telemetry -->
+      
+
+      <!-- Connection Notes -->
+      
+      <section class="dossier-section">
+        <div class="dossier-section-header">
+          <div class="dossier-section-title" style="color: var(--threat-medium);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            Transport Diagnostic Notes
+          </div>
+        </div>
+        <div class="indicator-row suspicious">
+          <div>HTTPConnectionPool(host=&#39;192.168.1.1&#39;, port=80): Max retries exceeded with url: /secure-bank-login/account-verification.php?client=9812 (Caused by ConnectTimeoutError(&lt;HTTPConnection(host=&#39;192.168.1.1&#39;, port=80) at 0x215fb51e900&gt;, &#39;Connection to 192.168.1.1 timed out. (connect timeout=10)&#39;))</div>
+        </div>
+      </section>
+      
+
+      <!-- Action Navigation -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-subtle); flex-wrap: wrap; gap: 12px;">
+        <a href="/" class="btn btn-secondary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="12 19 5 12 12 5"/>
+          </svg>
+          Return to Investigation Console
+        </a>
+
+        <div style="display: flex; gap: 10px;">
+          <button onclick="window.print()" class="btn btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"/>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+              <rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            Print Scan Dossier
+          </button>
+        </div>
+      </div>
+
+    </main>
+
+    <script src="http://127.0.0.1:5000/static/js/forensics.js"></script>
+  </body>
+</html>

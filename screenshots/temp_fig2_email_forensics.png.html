@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Email Telemetry Forensic Report | DFIR Workstation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/forensics.css">
+  </head>
+  <body>
+    <!-- Top System Bar -->
+    <header class="app-header">
+      <div class="top-bar-meta">
+        <div class="meta-group">
+          <span class="meta-badge pulse">LOCAL AIR-GAPPED WORKSTATION</span>
+          <span class="meta-badge">ENGINE: v2.4-DFIR</span>
+          <span class="meta-badge">MODE: <strong>SINGLE-VECTOR SCANNERS</strong></span>
+        </div>
+        <div class="meta-group">
+          <span id="sys-time-display" style="font-family: var(--font-mono); font-size: 11px;">2026-09-07 07:20:00 UTC</span>
+          <span class="meta-badge" style="color: var(--threat-clean); border-color: var(--threat-clean-border);">STATUS: OPERATIONAL</span>
+        </div>
+      </div>
+
+      <div class="main-nav">
+        <div class="brand-container">
+          <a href="/" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px;">
+            <div class="brand-logo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div>
+              <div class="brand-title">
+                RFC822 EMAIL & GMAIL FORENSIC REPORT
+                <span class="brand-tag">BATCH TELEMETRY</span>
+              </div>
+              <div class="brand-subtitle">Automated Message Header Analysis, Envelope Routing, Payload Triage & Cryptographic Verification</div>
+            </div>
+          </a>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" onclick="toggleTheme()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span>Dark Mode</span>
+          </button>
+
+          <a href="/" class="btn btn-secondary btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"/>
+              <polyline points="12 19 5 12 12 5"/>
+            </svg>
+            New Investigation
+          </a>
+          <button onclick="window.print()" class="btn btn-primary btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"/>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+              <rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            Export PDF / Print Dossier
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      
+      <!-- Verdict Cockpit -->
+      <section class="verdict-cockpit">
+        <div class="verdict-hero-card phishing">
+          <div>
+            <div class="hero-meta-label">Overall Incident Assessment</div>
+            <div class="verdict-headline phishing">
+              
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                  <line x1="12" y1="9" x2="12" y2="13"/>
+                  <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+              
+              <span>Phishing Campaigns Detected</span>
+            </div>
+            <div class="verdict-summary-text">
+              
+                High-confidence threat telemetry identified malicious spoofing patterns, authentication failures, or dangerous embedded payloads within the ingested message batch.
+              
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 16px;">
+            <div class="verdict-source-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+              </svg>
+              Source: <strong>Sample Phishing Dataset (Demo)</strong>
+            </div>
+
+            <div style="display: flex; gap: 6px;">
+              
+                <span class="mitre-pill">MITRE T1566.001</span>
+                <span class="mitre-pill">MITRE T1566.002</span>
+              
+            </div>
+          </div>
+        </div>
+
+        <div class="threat-gauge-card">
+          <div class="hero-meta-label">Aggregate Threat Score</div>
+          <div class="gauge-score-display phishing">
+            94<span style="font-size: 20px; color: var(--text-subtle); font-weight: 500;">/100</span>
+          </div>
+          <div class="gauge-bar-track">
+            <div class="gauge-bar-fill phishing" style="width: 94%;"></div>
+          </div>
+          <span style="font-size: 11px; font-family: var(--font-mono); color: var(--text-muted);">
+            SEVERITY: CRITICAL TIER
+          </span>
+        </div>
+      </section>
+
+      <!-- KPI Metrics Strip -->
+      <section class="metrics-strip">
+        <div class="metric-box">
+          <div class="metric-box-label">Total Messages Ingested</div>
+          <div class="metric-box-value">3</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-box-label">Phishing Campaigns Flagged</div>
+          <div class="metric-box-value" style="color: var(--threat-critical);">
+            2
+          </div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-box-label">Suspicious / Anomalous</div>
+          <div class="metric-box-value" style="color: var(--threat-medium);">
+            1
+          </div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-box-label">Verified Legitimate</div>
+          <div class="metric-box-value" style="color: var(--threat-clean);">
+            0
+          </div>
+        </div>
+      </section>
+
+      <!-- Key Forensic Indicators -->
+      <section class="dossier-section">
+        <div class="dossier-section-header" style="cursor: pointer; user-select: none;" onclick="toggleIndicatorsSection('email-indicators-list', 'email-indicators-toggle-icon', 'email-indicators-toggle-text')">
+          <div class="dossier-section-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            Key Forensic Threat Signals & Indicator Triage
+            <button type="button" class="btn btn-secondary btn-sm" style="margin-left: 10px; padding: 2px 10px; font-size: 11px; display: inline-flex; align-items: center; gap: 4px;">
+              <svg id="email-indicators-toggle-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.2s ease;">
+                <polyline points="18 15 12 9 6 15"/>
+              </svg>
+              <span id="email-indicators-toggle-text">Collapse</span>
+            </button>
+          </div>
+          <span style="font-size: 11px; font-family: var(--font-mono); color: var(--text-subtle);">IOC CORRELATION</span>
+        </div>
+
+        <div class="indicator-list" id="email-indicators-list" style="transition: all 0.25s ease;">
+          
+            
+              
+                <div class="indicator-row suspicious">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/>
+                  <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                  <div>DKIM cryptographic signature verified</div>
+                </div>
+              
+            
+              
+                <div class="indicator-row suspicious">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/>
+                  <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                  <div>DKIM signature validation failed (Message modified in transit)</div>
+                </div>
+              
+            
+              
+                <div class="indicator-row suspicious">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/>
+                  <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                  <div>DMARC alignment verified</div>
+                </div>
+              
+            
+              
+                <div class="indicator-row suspicious">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/>
+                  <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                  <div>DMARC policy alignment failed</div>
+                </div>
+              
+            
+              
+                <div class="indicator-row suspicious">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/>
+                  <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                  <div>Email contains attachment sent by user: security_advisory_patch.pdf</div>
+                </div>
+              
+            
+              
+                <div class="indicator-row suspicious">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/>
+                  <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                  <div>High-risk executable/macro attachment detected: Invoice_84920.zip</div>
+                </div>
+              
+            
+              
+                <div class="indicator-row suspicious">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/>
+                  <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                  <div>Originating mail server IP (185.220.101.5) flagged in suspicious subnet</div>
+                </div>
+              
+            
+              
+                <div class="indicator-row suspicious">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/>
+                  <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                  <div>Originating mail server IP (45.33.11.9) flagged in suspicious subnet</div>
+                </div>
+              
+            
+              
+                <div class="indicator-row suspicious">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/>
+                  <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                  <div>Reply-To address points to a different domain than sender</div>
+                </div>
+              
+            
+              
+                <div class="indicator-row suspicious">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/>
+                  <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                  <div>SPF authentication failed (Sender IP not authorized)</div>
+                </div>
+              
+            
+              
+                <div class="indicator-row suspicious">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/>
+                  <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                  <div>SPF verification passed for sender domain (github security &lt;notifications@github.com&gt;)</div>
+                </div>
+              
+            
+              
+                <div class="indicator-row suspicious">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/>
+                  <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                  <div>Sender / Reply-To domain mismatch</div>
+                </div>
+              
+            
+              
+                <div class="indicator-row suspicious">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/>
+                  <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                  <div>Suspicious URL(s) detected in email body: http://45.33.11.9/login.php?user=verify</div>
+                </div>
+              
+            
+              
+                <div class="indicator-row suspicious">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/>
+                  <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                  <div>Suspicious URL(s) detected in email body: http://company-payroll-portal.top/login/employee-verify</div>
+                </div>
+              
+            
+              
+                <div class="indicator-row suspicious">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/>
+                  <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                  <div>Urgency &amp; phishing keywords detected: invoice, confirm, verify, payment</div>
+                </div>
+              
+            
+              
+                <div class="indicator-row suspicious">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/>
+                  <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                  <div>Urgency &amp; phishing keywords detected: urgent, verify, bank</div>
+                </div>
+              
+            
+          
+        </div>
+      </section>
+
+      <!-- Interactive Forensic Table -->
+      <section class="dossier-section">
+        <div class="dossier-section-header">
+          <div class="dossier-section-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="8" y1="6" x2="21" y2="6"/>
+              <line x1="8" y1="12" x2="21" y2="12"/>
+              <line x1="8" y1="18" x2="21" y2="18"/>
+              <line x1="3" y1="6" x2="3.01" y2="6"/>
+              <line x1="3" y1="12" x2="3.01" y2="12"/>
+              <line x1="3" y1="18" x2="3.01" y2="18"/>
+            </svg>
+            Ingested Email Telemetry Artifacts (3)
+          </div>
+
+          <span style="font-size: 11px; font-family: var(--font-mono); color: var(--text-subtle);">CLICK ENTRY TO INSPECT EVIDENCE DOSSIER</span>
+        </div>
+
+        <div class="table-toolbar">
+          <div class="filter-group">
+            <button class="filter-btn active" onclick="filterDossierTable('all', this, '.email-row')">All (3)</button>
+            <button class="filter-btn" onclick="filterDossierTable('phishing', this, '.email-row')">Phishing (2)</button>
+            <button class="filter-btn" onclick="filterDossierTable('suspicious', this, '.email-row')">Suspicious (1)</button>
+            <button class="filter-btn" onclick="filterDossierTable('safe', this, '.email-row')">Clean (0)</button>
+          </div>
+
+          <div class="search-input-wrapper">
+            <span class="search-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </span>
+            <input type="text" class="table-search-input" placeholder="Search subjects, senders, domains..." onkeyup="searchDossierTable(this.value, '.email-row')">
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="forensic-table">
+            <thead>
+              <tr>
+                <th style="width: 110px;">Threat Tier</th>
+                <th>Subject & Mailbox Context</th>
+                <th>Sender / Sender Domain</th>
+                <th style="width: 140px;">Authentication</th>
+                <th style="width: 120px;">Payload / Files</th>
+                <th style="width: 90px; text-align: right;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+                
+                  <tr class="email-row" data-status="phishing">
+                    <td>
+                      <span class="status-pill phishing">
+                        Phishing Threat
+                      </span>
+                      <div style="font-size: 10.5px; font-family: var(--font-mono); color: var(--text-subtle); margin-top: 3px;">
+                        Score: 100/100
+                      </div>
+                    </td>
+                    <td>
+                      <div style="font-weight: 600; color: var(--text-main); margin-bottom: 2px;">
+                        URGENT: Verify your bank account immediately - Suspension Alert
+                      </div>
+                      <div style="font-size: 11.5px; color: var(--text-subtle); display: flex; align-items: center; gap: 8px;">
+                        <span class="meta-badge" style="padding: 1px 5px; font-size: 10px;">INBOX</span>
+                        <span>Sun, 04 Oct 2026 14:34:33</span>
+                      </div>
+                    </td>
+                    <td>
+                      <div style="font-family: var(--font-mono); font-size: 12px; color: var(--accent-primary); word-break: break-all;">
+                        Online Banking Alert &lt;security-alert@bank-update.net&gt;
+                      </div>
+                      <div style="font-size: 11px; color: var(--text-subtle);">
+                        To: investigator@gmail.com
+                      </div>
+                    </td>
+                    <td>
+                      <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <span class="auth-badge fail">SPF: FAIL</span>
+                        <span class="auth-badge fail">DKIM: FAIL</span>
+                      </div>
+                    </td>
+                    <td>
+                      
+                        <span class="mitre-pill" style="font-size: 10.5px; background: rgba(59, 130, 246, 0.1); border-color: var(--threat-low-border); color: #bfdbfe;">
+                          🔗 1 Link(s)
+                        </span>
+                      
+                    </td>
+                    <td style="text-align: right;">
+                      <button type="button" class="btn btn-secondary btn-sm" onclick="openEmailInspectModal(0)">
+                        Inspect
+                      </button>
+                    </td>
+                  </tr>
+                
+                  <tr class="email-row" data-status="phishing">
+                    <td>
+                      <span class="status-pill phishing">
+                        Phishing Threat
+                      </span>
+                      <div style="font-size: 10.5px; font-family: var(--font-mono); color: var(--text-subtle); margin-top: 3px;">
+                        Score: 100/100
+                      </div>
+                    </td>
+                    <td>
+                      <div style="font-weight: 600; color: var(--text-main); margin-bottom: 2px;">
+                        Action Required: Updated Direct Deposit &amp; Invoice Confirmation #84920
+                      </div>
+                      <div style="font-size: 11.5px; color: var(--text-subtle); display: flex; align-items: center; gap: 8px;">
+                        <span class="meta-badge" style="padding: 1px 5px; font-size: 10px;">INBOX</span>
+                        <span>Sun, 04 Oct 2026 12:34:33</span>
+                      </div>
+                    </td>
+                    <td>
+                      <div style="font-family: var(--font-mono); font-size: 12px; color: var(--accent-primary); word-break: break-all;">
+                        Payroll &amp; Billing Dept &lt;payroll-notification@company-billing-portal.top&gt;
+                      </div>
+                      <div style="font-size: 11px; color: var(--text-subtle);">
+                        To: investigator@gmail.com
+                      </div>
+                    </td>
+                    <td>
+                      <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <span class="auth-badge fail">SPF: FAIL</span>
+                        <span class="auth-badge fail">DKIM: FAIL</span>
+                      </div>
+                    </td>
+                    <td>
+                      
+                        <span class="mitre-pill" style="font-size: 10.5px; background: rgba(245, 158, 11, 0.1); border-color: var(--threat-medium-border); color: #fde68a;">
+                          📎 1 Attachment(s)
+                        </span>
+                      
+                    </td>
+                    <td style="text-align: right;">
+                      <button type="button" class="btn btn-secondary btn-sm" onclick="openEmailInspectModal(1)">
+                        Inspect
+                      </button>
+                    </td>
+                  </tr>
+                
+                  <tr class="email-row" data-status="suspicious">
+                    <td>
+                      <span class="status-pill suspicious">
+                        Suspicious
+                      </span>
+                      <div style="font-size: 10.5px; font-family: var(--font-mono); color: var(--text-subtle); margin-top: 3px;">
+                        Score: 50/100
+                      </div>
+                    </td>
+                    <td>
+                      <div style="font-weight: 600; color: var(--text-main); margin-bottom: 2px;">
+                        [GitHub] Security advisory alert: dependencies updated in repository
+                      </div>
+                      <div style="font-size: 11.5px; color: var(--text-subtle); display: flex; align-items: center; gap: 8px;">
+                        <span class="meta-badge" style="padding: 1px 5px; font-size: 10px;">INBOX</span>
+                        <span>Sun, 04 Oct 2026 04:34:33</span>
+                      </div>
+                    </td>
+                    <td>
+                      <div style="font-family: var(--font-mono); font-size: 12px; color: var(--accent-primary); word-break: break-all;">
+                        GitHub Security &lt;notifications@github.com&gt;
+                      </div>
+                      <div style="font-size: 11px; color: var(--text-subtle);">
+                        To: investigator@gmail.com
+                      </div>
+                    </td>
+                    <td>
+                      <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <span class="auth-badge pass">SPF: PASS</span>
+                        <span class="auth-badge pass">DKIM: PASS</span>
+                      </div>
+                    </td>
+                    <td>
+                      
+                        <span class="mitre-pill" style="font-size: 10.5px; background: rgba(245, 158, 11, 0.1); border-color: var(--threat-medium-border); color: #fde68a;">
+                          📎 1 Attachment(s)
+                        </span>
+                      
+                    </td>
+                    <td style="text-align: right;">
+                      <button type="button" class="btn btn-secondary btn-sm" onclick="openEmailInspectModal(2)">
+                        Inspect
+                      </button>
+                    </td>
+                  </tr>
+                
+              
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Action Navigation -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-subtle); flex-wrap: wrap; gap: 12px;">
+        <a href="/" class="btn btn-secondary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="12 19 5 12 12 5"/>
+          </svg>
+          Return to Investigation Console
+        </a>
+
+        <div style="display: flex; gap: 10px;">
+          <button onclick="copyToClipboard(window.location.href, 'Investigation URL')" class="btn btn-secondary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            Copy Case Reference
+          </button>
+          <button onclick="window.print()" class="btn btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"/>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+              <rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            Print Forensic Incident Report
+          </button>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- TECHNICAL EVIDENCE INSPECTION MODAL -->
+    <div class="modal-backdrop" id="inspect-modal">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div class="modal-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+            Forensic Evidence Dossier
+          </div>
+          <button class="modal-close-btn" onclick="closeInspectModal()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="kv-grid" style="margin-bottom: 20px;">
+            <div class="kv-item">
+              <div class="kv-label">Message Subject</div>
+              <div class="kv-value" id="m-subject" style="font-family: var(--font-sans); font-weight: 600;"></div>
+            </div>
+            <div class="kv-item">
+              <div class="kv-label">Assessed Threat Level</div>
+              <div class="kv-value" id="m-risk"></div>
+            </div>
+            <div class="kv-item">
+              <div class="kv-label">Envelope From (Origin)</div>
+              <div class="kv-value" id="m-from" style="color: var(--accent-primary);"></div>
+            </div>
+            <div class="kv-item">
+              <div class="kv-label">Envelope To (Recipient)</div>
+              <div class="kv-value" id="m-to"></div>
+            </div>
+            <div class="kv-item">
+              <div class="kv-label">Sender IP & MX Relays</div>
+              <div class="kv-value" id="m-sender-ip"></div>
+            </div>
+            <div class="kv-item">
+              <div class="kv-label">Discovered Sender Domain</div>
+              <div class="kv-value" id="m-domain"></div>
+            </div>
+            <div class="kv-item">
+              <div class="kv-label">Mailbox Target Location</div>
+              <div class="kv-value" id="m-folder"></div>
+            </div>
+            <div class="kv-item">
+              <div class="kv-label">Message Date / Header Timestamp</div>
+              <div class="kv-value" id="m-date"></div>
+            </div>
+          </div>
+
+          <!-- Cryptographic Validation Badges -->
+          <div class="dossier-section-title" style="margin-bottom: 10px; font-size: 13px;">
+            RFC Authentication & Cryptographic Signatures
+          </div>
+          <div class="auth-status-grid">
+            <div class="auth-card">
+              <div class="auth-card-title">SPF Policy</div>
+              <span class="auth-badge" id="m-spf">PASS</span>
+            </div>
+            <div class="auth-card">
+              <div class="auth-card-title">DKIM Signature</div>
+              <span class="auth-badge" id="m-dkim">PASS</span>
+            </div>
+            <div class="auth-card">
+              <div class="auth-card-title">DMARC Alignment</div>
+              <span class="auth-badge" id="m-dmarc">PASS</span>
+            </div>
+            <div class="auth-card">
+              <div class="auth-card-title">Domain Reputation</div>
+              <span class="auth-badge pass" id="m-alignment">VERIFIED</span>
+            </div>
+          </div>
+
+          <!-- Attached Payloads Section -->
+          <div id="m-files-section" style="margin-bottom: 20px; display: none;">
+            <div class="dossier-section-title" style="margin-bottom: 10px; font-size: 13px;">
+              Attached File Payloads & Threat Signatures
+            </div>
+            <div id="m-files-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+          </div>
+
+          <!-- Threat Signals -->
+          <div class="dossier-section-title" style="margin-bottom: 10px; font-size: 13px;">
+            Static Heuristic & NLP Threat Findings
+          </div>
+          <div class="indicator-list" id="m-reasons" style="margin-bottom: 20px;"></div>
+
+          <!-- Extracted URLs -->
+          <div class="dossier-section-title" style="margin-bottom: 10px; font-size: 13px;">
+            Extracted Hyperlinks & Network IOCs
+          </div>
+          <div id="m-urls" class="raw-inspector" style="max-height: 120px; margin-bottom: 20px;"></div>
+
+          <!-- Decoded Snippet -->
+          <div class="dossier-section-title" style="margin-bottom: 10px; font-size: 13px;">
+            Message Content & Body Telemetry
+          </div>
+          <div id="m-body" class="raw-inspector"></div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-secondary btn-sm" onclick="closeInspectModal()">Close Dossier</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/static/js/forensics.js"></script>
+    <script>
+      const emailsDataset = [{"attachments": [], "auth_note": "SPF, DKIM, and DMARC are authentication indicators and should be evaluated alongside content signals.", "body": "Dear Valued Customer,\n\nWe noticed suspicious login activity from an unrecognized IP (45.33.11.9). Your bank account has been temporarily restricted.\n\nVerify your account within 24 hours to prevent permanent account suspension:\nhttp://45.33.11.9/login.php?user=verify\n\nThank you,\nAccount Security Team", "date": "Sun, 04 Oct 2026 14:34:33", "dkim": "fail", "dmarc": "fail", "folder": "INBOX", "from": "Online Banking Alert \u003csecurity-alert@bank-update.net\u003e", "reasons": ["DKIM signature validation failed (Message modified in transit)", "DMARC policy alignment failed", "Originating mail server IP (45.33.11.9) flagged in suspicious subnet", "Reply-To address points to a different domain than sender", "SPF authentication failed (Sender IP not authorized)", "Sender / Reply-To domain mismatch", "Suspicious URL(s) detected in email body: http://45.33.11.9/login.php?user=verify", "Urgency \u0026 phishing keywords detected: urgent, verify, bank"], "reply_to": "support@secure-login-portal.net", "return_path": "bounce@bank-update.net", "risk_score": 100, "sender_ip": "45.33.11.9", "spf": "fail", "status": "phishing", "status_label": "Phishing Threat", "subject": "URGENT: Verify your bank account immediately - Suspension Alert", "to": "investigator@gmail.com", "urls": ["http://45.33.11.9/login.php?user=verify"]}, {"attachments": [{"filename": "Invoice_84920.zip", "risk": "Dangerous (Payload Risk)", "size": "142 KB", "type": "application/zip"}], "auth_note": "SPF, DKIM, and DMARC are authentication indicators and should be evaluated alongside content signals.", "body": "Please review the attached updated payroll schedule and verify your payment details immediately.\nClick the secure link below to confirm your password and direct deposit info:\nhttp://company-payroll-portal.top/login/employee-verify\n", "date": "Sun, 04 Oct 2026 12:34:33", "dkim": "fail", "dmarc": "fail", "folder": "INBOX", "from": "Payroll \u0026 Billing Dept \u003cpayroll-notification@company-billing-portal.top\u003e", "reasons": ["DKIM signature validation failed (Message modified in transit)", "DMARC policy alignment failed", "High-risk executable/macro attachment detected: Invoice_84920.zip", "Originating mail server IP (185.220.101.5) flagged in suspicious subnet", "Reply-To address points to a different domain than sender", "SPF authentication failed (Sender IP not authorized)", "Sender / Reply-To domain mismatch", "Suspicious URL(s) detected in email body: http://company-payroll-portal.top/login/employee-verify", "Urgency \u0026 phishing keywords detected: invoice, confirm, verify, payment"], "reply_to": "admin@offshore-accounting-pay.xyz", "return_path": "bounce@company-billing-portal.top", "risk_score": 100, "sender_ip": "185.220.101.5", "spf": "fail", "status": "phishing", "status_label": "Phishing Threat", "subject": "Action Required: Updated Direct Deposit \u0026 Invoice Confirmation #84920", "to": "investigator@gmail.com", "urls": ["http://company-payroll-portal.top/login/employee-verify"]}, {"attachments": [{"filename": "security_advisory_patch.pdf", "risk": "Verified Document / File", "size": "48 KB", "type": "application/pdf"}], "auth_note": "SPF, DKIM, and DMARC are authentication indicators and should be evaluated alongside content signals.", "body": "Hello,\n\nWe detected that one of your dependencies has a published security update.\nYou can view the alert details at https://github.com/security/advisories\n\nBest,\nThe GitHub Team", "date": "Sun, 04 Oct 2026 04:34:33", "dkim": "pass", "dmarc": "pass", "folder": "INBOX", "from": "GitHub Security \u003cnotifications@github.com\u003e", "reasons": ["DKIM cryptographic signature verified", "DMARC alignment verified", "Email contains attachment sent by user: security_advisory_patch.pdf", "Reply-To address points to a different domain than sender", "SPF verification passed for sender domain (github security \u003cnotifications@github.com\u003e)", "Sender / Reply-To domain mismatch"], "reply_to": "notifications@github.com", "return_path": "noreply@github.com", "risk_score": 50, "sender_ip": "140.82.112.4", "spf": "pass", "status": "suspicious", "status_label": "Suspicious", "subject": "[GitHub] Security advisory alert: dependencies updated in repository", "to": "investigator@gmail.com", "urls": ["https://github.com/security/advisories"]}];
+
+      function openEmailInspectModal(index) {
+        const email = emailsDataset[index];
+        if (!email) return;
+
+        document.getElementById('m-subject').textContent = email.subject || '(No Subject)';
+        document.getElementById('m-from').textContent = email.from || 'N/A';
+        document.getElementById('m-to').textContent = email.to || 'N/A';
+        document.getElementById('m-domain').textContent = email.sender_domain || 'Unknown';
+        document.getElementById('m-folder').textContent = email.folder || 'INBOX';
+        document.getElementById('m-sender-ip').textContent = email.sender_ip || '209.85.220.65 (Google Workspace MX)';
+        document.getElementById('m-date').textContent = email.date || 'N/A';
+
+        const spfElem = document.getElementById('m-spf');
+        const spfVal = (email.spf || 'PASS').toLowerCase();
+        spfElem.textContent = spfVal.toUpperCase();
+        spfElem.className = 'auth-badge ' + (spfVal.includes('fail') ? 'fail' : (spfVal.includes('pass') ? 'pass' : 'unknown'));
+
+        const dkimElem = document.getElementById('m-dkim');
+        const dkimVal = (email.dkim || 'PASS').toLowerCase();
+        dkimElem.textContent = dkimVal.toUpperCase();
+        dkimElem.className = 'auth-badge ' + (dkimVal.includes('fail') ? 'fail' : (dkimVal.includes('pass') ? 'pass' : 'unknown'));
+
+        const dmarcElem = document.getElementById('m-dmarc');
+        const dmarcVal = (email.dmarc || 'PASS').toLowerCase();
+        dmarcElem.textContent = dmarcVal.toUpperCase();
+        dmarcElem.className = 'auth-badge ' + (dmarcVal.includes('fail') ? 'fail' : (dmarcVal.includes('pass') ? 'pass' : 'unknown'));
+
+        document.getElementById('m-risk').textContent = (email.risk_score || 0) + ' / 100 (' + (email.status_label || email.status || 'NORMAL') + ')';
+
+        // Attachments
+        const filesSection = document.getElementById('m-files-section');
+        const filesList = document.getElementById('m-files-list');
+        filesList.innerHTML = '';
+        if (email.attachments && email.attachments.length > 0) {
+          filesSection.style.display = 'block';
+          email.attachments.forEach(f => {
+            const fn = f.filename || f;
+            const sz = f.size || 'MIME Payload';
+            const tp = f.type || 'Binary';
+            const rk = f.risk || 'Nominal';
+            const isDanger = rk.includes('Dangerous') || rk.includes('High') || fn.endsWith('.zip') || fn.endsWith('.exe') || fn.endsWith('.iso');
+            
+            const div = document.createElement('div');
+            div.className = 'kv-item';
+            div.style.display = 'flex';
+            div.style.justifyContent = 'space-between';
+            div.style.alignItems = 'center';
+            div.innerHTML = `<div><strong>📎 ${escapeHtml(fn)}</strong> <span style="color:var(--text-subtle); font-size:12px;">(${escapeHtml(sz)} - ${escapeHtml(tp)})</span></div>
+                             <span class="status-pill ${isDanger ? 'phishing' : 'safe'}">${escapeHtml(rk)}</span>`;
+            filesList.appendChild(div);
+          });
+        } else {
+          filesSection.style.display = 'none';
+        }
+
+        // Reasons
+        const reasonsContainer = document.getElementById('m-reasons');
+        reasonsContainer.innerHTML = '';
+        if (email.reasons && email.reasons.length) {
+          email.reasons.forEach(r => {
+            const isClean = r.includes('Clean') || r.includes('Verified') || r.includes('passed');
+            const div = document.createElement('div');
+            div.className = 'indicator-row ' + (isClean ? 'clean' : 'threat');
+            div.innerHTML = `<div>• ${escapeHtml(r)}</div>`;
+            reasonsContainer.appendChild(div);
+          });
+        } else {
+          reasonsContainer.innerHTML = '<div class="indicator-row clean"><div>No threat signatures triggered.</div></div>';
+        }
+
+        // URLs
+        const urlsContainer = document.getElementById('m-urls');
+        urlsContainer.innerHTML = '';
+        const urlList = email.urls || (email.url ? [email.url] : []);
+        if (urlList.length > 0) {
+          urlList.forEach(u => {
+            const div = document.createElement('div');
+            div.style.marginBottom = '6px';
+            div.innerHTML = `<span>• </span><span style="color: var(--accent-primary); word-break: break-all;">${escapeHtml(u)}</span> <button onclick="copyToClipboard('${escapeHtml(u)}', 'URL IOC')" class="btn btn-ghost btn-sm" style="padding:1px 6px; font-size:10px; display:inline-flex;">Copy</button>`;
+            urlsContainer.appendChild(div);
+          });
+        } else {
+          urlsContainer.innerHTML = '<span style="color: var(--text-subtle);">No external hyperlinks extracted from message.</span>';
+        }
+
+        // Body
+        document.getElementById('m-body').textContent = email.body || '(Email body telemetry extracted from RFC822 stream)';
+
+        document.getElementById('inspect-modal').classList.add('active');
+      }
+
+      function closeInspectModal() {
+        document.getElementById('inspect-modal').classList.remove('active');
+      }
+
+      function toggleIndicatorsSection(listId, iconId, textId) {
+        const list = document.getElementById(listId);
+        const icon = document.getElementById(iconId);
+        const text = document.getElementById(textId);
+        if (!list) return;
+
+        if (list.style.display === 'none') {
+          list.style.display = 'flex';
+          if (text) text.textContent = 'Collapse';
+          if (icon) icon.style.transform = 'rotate(0deg)';
+        } else {
+          list.style.display = 'none';
+          if (text) text.textContent = 'Expand';
+          if (icon) icon.style.transform = 'rotate(180deg)';
+        }
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeInspectModal();
+      });
+    </script>
+  </body>
+</html>

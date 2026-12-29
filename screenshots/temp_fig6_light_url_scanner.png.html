@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <script>try{localStorage.setItem('dfir_theme','light');}catch(e){}</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DFIR Console | Unified Phishing & Telemetry Forensics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="http://127.0.0.1:5000/static/css/forensics.css">
+  </head>
+  <body>
+    <!-- Top System Bar -->
+    <header class="app-header">
+      <div class="top-bar-meta">
+        <div class="meta-group">
+          <span class="meta-badge pulse">LOCAL AIR-GAPPED WORKSTATION</span>
+          <span class="meta-badge">ENGINE: v2.4-DFIR</span>
+          <span class="meta-badge">MODE: <strong>SINGLE-VECTOR SCANNERS</strong></span>
+        </div>
+        <div class="meta-group">
+          <span id="sys-time-display" style="font-family: var(--font-mono); font-size: 11px;">2026-09-07 07:20:00 UTC</span>
+          <span class="meta-badge" style="color: var(--threat-clean); border-color: var(--threat-clean-border);">STATUS: OPERATIONAL</span>
+        </div>
+      </div>
+
+      <div class="main-nav">
+        <div class="brand-container">
+          <div class="brand-logo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">
+              CYBER FORENSICS INVESTIGATION WORKSTATION
+              <span class="brand-tag">SINGLE-VECTOR</span>
+            </div>
+            <div class="brand-subtitle">Automated Single-Vector Incident Response: RFC822 Email Forensics, Browser Telemetry & Threat Intelligence</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <!-- Dark / Light Mode Toggle Button -->
+          <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" onclick="toggleTheme()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span>Dark Mode</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Vector Selection Docks -->
+      <section id="vectors" style="margin-bottom: 8px;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 14px;">
+          <div>
+            <h2 style="font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted);">
+              Investigation Vectors
+            </h2>
+            <p style="font-size: 12.5px; color: var(--text-subtle);">Select forensic telemetry source for automated IOC extraction and risk scoring</p>
+          </div>
+          <span style="font-size: 11.5px; font-family: var(--font-mono); color: var(--text-subtle);">AIR-GAPPED COMPLIANT</span>
+        </div>
+
+        <div class="vector-deck">
+          <!-- Vector 1: Email Forensics -->
+          <div id="dock-email" class="vector-dock" onclick="selectVector('email', this)">
+            <div class="dock-header">
+              <div class="dock-icon-wrapper">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </div>
+              <span class="dock-badge">VECTOR 01</span>
+            </div>
+            <div class="dock-title">RFC822 Email Forensics</div>
+            <div class="dock-desc">Live browser session extraction, RFC822 / MBOX / ZIP archive inspection, cryptographic SPF/DKIM/DMARC analysis &amp; attachment triage.</div>
+          </div>
+
+          <!-- Vector 2: Browser Forensics -->
+          <div id="dock-browser" class="vector-dock" onclick="selectVector('browser', this)">
+            <div class="dock-header">
+              <div class="dock-icon-wrapper">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="2" y1="12" x2="22" y2="12"/>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+              </div>
+              <span class="dock-badge">VECTOR 02</span>
+            </div>
+            <div class="dock-title">Browser Telemetry &amp; History</div>
+            <div class="dock-desc">Direct extraction from Chrome, Edge, Firefox, Brave SQLite stores, access log audit, domain reputation scoring &amp; credential leak detection.</div>
+          </div>
+
+          <!-- Vector 3: URL Scanner -->
+          <div id="dock-url" class="vector-dock active" onclick="selectVector('url', this)">
+            <div class="dock-header">
+              <div class="dock-icon-wrapper">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                </svg>
+              </div>
+              <span class="dock-badge">VECTOR 03</span>
+            </div>
+            <div class="dock-title">Live URL Threat Intelligence</div>
+            <div class="dock-desc">Real-time target scanning with AI RandomForest heuristics, SSL/TLS handshake check, credential harvest form detection &amp; redirect tracking.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════════════════════════
+           PANEL 1: EMAIL FORENSICS INVESTIGATION
+      ════════════════════════════════════════════════════════════════════════ -->
+      <section id="panel-email" class="investigation-panel">
+        <div class="panel-title-bar">
+          <div>
+            <div class="panel-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+              RFC822 Email & Gmail Telemetry Ingestion
+            </div>
+            <div class="panel-subtitle">Analyze raw headers, authentication mechanisms, envelope paths, and embedded payloads.</div>
+          </div>
+          <span class="meta-badge">LOCAL PARSING ONLY</span>
+        </div>
+
+        <form method="POST" action="/analyze-email" enctype="multipart/form-data" onsubmit="return submitEmailInvestigation(this)">
+          <input type="hidden" id="email-source-input" name="email_source" value="auto_gmail">
+
+          <!-- Chain of Custody & Legal Authorization -->
+          <div class="compliance-banner">
+            <label>
+              <input type="checkbox" id="email-consent" name="consent" value="yes" checked>
+              <span>
+                <strong>Forensic Authorization & Privacy Protocol:</strong> I authorize local static and dynamic parsing of email telemetry on this system for incident response triage. No authentication secrets, credentials, or private headers are transferred to third-party endpoints.
+              </span>
+            </label>
+          </div>
+
+          <!-- Sub-Tabs (Demo Test Removed) -->
+          <div class="tab-strip">
+            <button type="button" class="tab-trigger email-tab-btn active" id="btn-email-auto_gmail" onclick="switchSubTab('email', 'auto_gmail')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              Active Browser Session Extraction
+            </button>
+            <button type="button" class="tab-trigger email-tab-btn" id="btn-email-upload" onclick="switchSubTab('email', 'upload')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Evidence File Ingestion (.eml / .mbox / .zip)
+            </button>
+            <button type="button" class="tab-trigger email-tab-btn" id="btn-email-paste" onclick="switchSubTab('email', 'paste')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+              Raw RFC822 Header Ingestion
+            </button>
+          </div>
+
+          <!-- Sub-Pane 1: Auto Session Extraction -->
+          <div class="tab-pane email-pane active" id="pane-email-auto_gmail">
+            <div style="background: var(--bg-input); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 20px; margin-bottom: 20px;">
+              <div style="display: flex; align-items: flex-start; gap: 14px;">
+                <div style="color: var(--accent-primary); margin-top: 2px;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="16" x2="12" y2="12"/>
+                    <line x1="12" y1="8" x2="12.01" y2="8"/>
+                  </svg>
+                </div>
+                <div style="flex: 1;">
+                  <h3 style="font-size: 14px; font-weight: 700; color: var(--text-main); margin-bottom: 4px;">
+                    Direct Local Browser Session Telemetry Extraction
+                  </h3>
+                  <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px;">
+                    Extracts available mailbox index records, message subjects, recipient paths, and telemetry cached in the current browser session. Operates entirely offline without modifying account security settings or requiring external API tokens.
+                  </p>
+                  
+                  <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+                    <div style="min-width: 240px;">
+                      <label class="form-label" for="auto-limit-select">Sampling Horizon (Telemetry Depth):</label>
+                      <select id="auto-limit-select" name="email_limit" class="form-select">
+                        <option value="25">Recent 25 Email Records</option>
+                        <option value="50" selected>Recent 50 Email Records (Standard Triage)</option>
+                        <option value="100">Recent 100 Email Records (Deep Scan)</option>
+                        <option value="0">All Discovered Mailbox Artifacts</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="btn-email-submit">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              Execute Email Forensic Ingestion & Analysis
+            </button>
+          </div>
+
+          <!-- Sub-Pane 2: File Ingestion -->
+          <div class="tab-pane email-pane" id="pane-email-upload">
+            <div class="dropzone" id="email-dropzone" onclick="document.getElementById('email-file-input').click()">
+              <div class="dropzone-icon">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+              </div>
+              <div class="dropzone-title">Stage RFC822 Evidence Artifacts</div>
+              <div class="dropzone-desc">Drag & drop or browse for raw <code>.eml</code>, <code>.msg</code>, <code>.mbox</code>, or zipped mailbox collections</div>
+            </div>
+            <input type="file" id="email-file-input" name="email_file" accept=".eml,.msg,.mbox,.zip" multiple style="display: none;">
+            <div class="file-staged-pill" id="email-staged-pill"></div>
+
+            <button type="submit" class="btn btn-primary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              Parse Staged Evidence File(s)
+            </button>
+          </div>
+
+          <!-- Sub-Pane 3: Paste RFC822 Headers -->
+          <div class="tab-pane email-pane" id="pane-email-paste">
+            <div class="form-group">
+              <label class="form-label" for="email-raw-input">Raw RFC822 Headers & MIME Structure:</label>
+              <textarea class="form-textarea" id="email-raw-input" name="email_raw" placeholder="Delivered-To: victim@enterprise-corp.com
+Received: from mail-relay.attacker-c2.org (unknown [45.33.11.9])
+Authentication-Results: spf=fail (domain not authorized); dkim=fail; dmarc=fail
+From: Security Alert <security-noreply@auth-security-update.com>
+To: victim@enterprise-corp.com
+Subject: Critical Action Required: Account Suspension Notice
+Date: Mon, 07 Sep 2026 07:15:00 +0000
+
+Dear User, Your credential expiration notice is attached. Update via:
+https://auth-security-update.com/login"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              Parse Raw RFC822 Stream
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════════════════════════
+           PANEL 2: BROWSER FORENSICS INVESTIGATION
+      ════════════════════════════════════════════════════════════════════════ -->
+      <section id="panel-browser" class="investigation-panel">
+        <div class="panel-title-bar">
+          <div>
+            <div class="panel-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+              Browser Artifact & Navigational Telemetry Audit
+            </div>
+            <div class="panel-subtitle">Parse SQLite history databases, visited URI sequences, unencrypted HTTP submissions, and redirection chains.</div>
+          </div>
+          <span class="meta-badge">OFFLINE AUDIT</span>
+        </div>
+
+        <form method="POST" action="/analyze-browser" enctype="multipart/form-data" onsubmit="return submitBrowserInvestigation(this)">
+          <input type="hidden" id="browser-source-input" name="browser_source" value="live">
+          <input type="hidden" id="browser-choice-input" name="browser_choice" value="auto">
+
+          <div class="compliance-banner">
+            <label>
+              <input type="checkbox" id="browser-consent" name="consent" value="yes" checked>
+              <span>
+                <strong>Forensic Authorization:</strong> I authorize reading local browser history SQLite databases and session artifacts on this machine for threat analysis. No external transmissions are initiated.
+              </span>
+            </label>
+          </div>
+
+          <!-- Sub-Tabs (Demo Test Removed) -->
+          <div class="tab-strip">
+            <button type="button" class="tab-trigger browser-tab-btn active" id="btn-browser-live" onclick="switchSubTab('browser', 'live')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              Direct Workstation Extraction
+            </button>
+            <button type="button" class="tab-trigger browser-tab-btn" id="btn-browser-upload" onclick="switchSubTab('browser', 'upload')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Ingest History SQLite / CSV
+            </button>
+            <button type="button" class="tab-trigger browser-tab-btn" id="btn-browser-paste" onclick="switchSubTab('browser', 'paste')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+              Raw URL Stream Audit
+            </button>
+          </div>
+
+          <!-- Sub-Pane 1: Live Browser Extraction -->
+          <div class="tab-pane browser-pane active" id="pane-browser-live">
+            <label class="form-label">Select Target Browser Profile Store:</label>
+            <div class="browser-telemetry-grid">
+              <div class="telemetry-target-card selected" id="target-card-auto" onclick="selectBrowserTarget('auto')">
+                <div class="target-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <div class="target-info">
+                  <div class="target-title">Auto-Detect Default</div>
+                  <div class="target-meta">Heuristic priority scanner</div>
+                </div>
+                <span class="target-status-pill pill-detected">AUTO</span>
+              </div>
+
+              
+                
+                  <div class="telemetry-target-card" id="target-card-chrome" onclick="selectBrowserTarget('chrome')">
+                    <div class="target-icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    </div>
+                    <div class="target-info">
+                      <div class="target-title">Google Chrome</div>
+                      <div class="target-meta">Telemetry profile online</div>
+                    </div>
+                    <span class="target-status-pill pill-detected">
+                      READY
+                    </span>
+                  </div>
+                
+                  <div class="telemetry-target-card" id="target-card-edge" onclick="selectBrowserTarget('edge')">
+                    <div class="target-icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    </div>
+                    <div class="target-info">
+                      <div class="target-title">Microsoft Edge</div>
+                      <div class="target-meta">Telemetry profile online</div>
+                    </div>
+                    <span class="target-status-pill pill-detected">
+                      READY
+                    </span>
+                  </div>
+                
+                  <div class="telemetry-target-card" id="target-card-brave" onclick="selectBrowserTarget('brave')">
+                    <div class="target-icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    </div>
+                    <div class="target-info">
+                      <div class="target-title">Brave Browser</div>
+                      <div class="target-meta">Standard path not found</div>
+                    </div>
+                    <span class="target-status-pill pill-missing">
+                      ABSENT
+                    </span>
+                  </div>
+                
+                  <div class="telemetry-target-card" id="target-card-firefox" onclick="selectBrowserTarget('firefox')">
+                    <div class="target-icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    </div>
+                    <div class="target-info">
+                      <div class="target-title">Mozilla Firefox</div>
+                      <div class="target-meta">Telemetry profile online</div>
+                    </div>
+                    <span class="target-status-pill pill-detected">
+                      READY
+                    </span>
+                  </div>
+                
+                  <div class="telemetry-target-card" id="target-card-opera" onclick="selectBrowserTarget('opera')">
+                    <div class="target-icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    </div>
+                    <div class="target-info">
+                      <div class="target-title">Opera / Opera GX</div>
+                      <div class="target-meta">Standard path not found</div>
+                    </div>
+                    <span class="target-status-pill pill-missing">
+                      ABSENT
+                    </span>
+                  </div>
+                
+              
+            </div>
+
+            <div style="margin-bottom: 20px; max-width: 280px;">
+              <label class="form-label" for="record-limit-select">Extraction Depth (Record Count):</label>
+              <select id="record-limit-select" name="record_limit" class="form-select">
+                <option value="50">Last 50 History Records</option>
+                <option value="100">Last 100 History Records</option>
+                <option value="200" selected>Last 200 Records (Standard Triage)</option>
+                <option value="500">Last 500 Records (Deep Scan)</option>
+                <option value="0">All Available Profile Artifacts</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              Execute Browser Telemetry Extraction
+            </button>
+          </div>
+
+          <!-- Sub-Pane 2: Ingest File -->
+          <div class="tab-pane browser-pane" id="pane-browser-upload">
+            <div class="dropzone" id="browser-dropzone" onclick="document.getElementById('browser-file-input').click()">
+              <div class="dropzone-icon">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+              </div>
+              <div class="dropzone-title">Stage Browser Artifact Database</div>
+              <div class="dropzone-desc">Accepts Chrome/Edge <code>History</code> (SQLite), Firefox <code>places.sqlite</code>, or structured CSV/JSON exports</div>
+            </div>
+            <input type="file" id="browser-file-input" name="browser_file" style="display: none;">
+            <div class="file-staged-pill" id="browser-staged-pill"></div>
+
+            <button type="submit" class="btn btn-primary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              Analyze Staged Database Artifact
+            </button>
+          </div>
+
+          <!-- Sub-Pane 3: Paste URLs -->
+          <div class="tab-pane browser-pane" id="pane-browser-paste">
+            <div class="form-group">
+              <label class="form-label" for="browser-raw-input">Raw Visited URL List (One URI per line):</label>
+              <textarea class="form-textarea" id="browser-raw-input" name="browser_raw" placeholder="http://45.33.11.9/login.php
+https://bank-security-update.example.com/verify
+http://paypal-verification-secure-account.top/signin
+https://www.google.com/search?q=secure-login"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              Scan URL Stream for Compromise
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════════════════════════
+           PANEL 3: LIVE URL THREAT INTEL
+      ════════════════════════════════════════════════════════════════════════ -->
+      <section id="panel-url" class="investigation-panel active">
+        <div class="panel-title-bar">
+          <div>
+            <div class="panel-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+              Live URL Threat Intelligence & Deep Heuristic Scanner
+            </div>
+            <div class="panel-subtitle">Perform real-time domain entropy, SSL certificate validation, form credential harvesting inspection, and AI ML classification.</div>
+          </div>
+          <span class="meta-badge">LIVE SCANNER</span>
+        </div>
+
+        <form method="POST" action="/scan-url" onsubmit="return submitUrlScan(this)">
+          <div class="form-group">
+            <label class="form-label" for="scan-url-input">Target Uniform Resource Identifier (URI):</label>
+            <div style="display: flex; gap: 10px;">
+              <input type="url" name="scan_url" id="scan-url-input" class="form-input" value="http://192.168.1.1/secure-bank-login/account-verification.php?client=9812" required autocomplete="off">
+              <button type="submit" class="btn btn-primary" style="white-space: nowrap;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                Execute Deep Scan
+              </button>
+            </div>
+          </div>
+
+          <div class="kv-grid" style="margin-top: 18px;">
+            <div class="kv-item">
+              <div class="kv-label">Heuristic Checks Executed</div>
+              <div style="font-size: 12.5px; color: var(--text-muted);">
+                • Domain Entropy & Typosquatting<br>
+                • Protocol Handshake (TLS/HTTPS Validation)<br>
+                • Input Credential Form Ingestion Sniffing
+              </div>
+            </div>
+            <div class="kv-item">
+              <div class="kv-label">Machine Learning Classifier</div>
+              <div style="font-size: 12.5px; color: var(--text-muted);">
+                • Model: RandomForest Vectorized Classifier<br>
+                • NLP Token Vector Analysis on Extracted DOM<br>
+                • Redirect Hop Chain Traversal
+              </div>
+            </div>
+          </div>
+        </form>
+      </section>
+
+    </main>
+
+    <script src="http://127.0.0.1:5000/static/js/forensics.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        setupDropzone('email-dropzone', 'email-file-input', 'email-staged-pill');
+        setupDropzone('browser-dropzone', 'browser-file-input', 'browser-staged-pill');
+      });
+
+      function submitEmailInvestigation(form) {
+        const consent = form.querySelector('#email-consent');
+        if (!consent || !consent.checked) {
+          alert('Forensic authorization is required before processing telemetry.');
+          return false;
+        }
+        const source = document.getElementById('email-source-input').value;
+        if (source === 'upload') {
+          const fileInput = document.getElementById('email-file-input');
+          if (!fileInput.files.length) {
+            alert('Please stage at least one .eml, .mbox, or .zip archive file.');
+            return false;
+          }
+        } else if (source === 'paste') {
+          const ta = document.getElementById('email-raw-input');
+          if (!ta.value.trim()) {
+            alert('Please paste RFC822 raw headers into the ingestion area.');
+            return false;
+          }
+        }
+        const btn = form.querySelector('button[type="submit"]');
+        if (btn) {
+          btn.disabled = true;
+          btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="spin"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg> Processing Ingestion...`;
+        }
+        return true;
+      }
+
+      function submitBrowserInvestigation(form) {
+        const consent = form.querySelector('#browser-consent');
+        if (!consent || !consent.checked) {
+          alert('Forensic authorization is required before extracting browser history.');
+          return false;
+        }
+        const btn = form.querySelector('button[type="submit"]');
+        if (btn) {
+          btn.disabled = true;
+          btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="spin"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg> Extracting Artifacts...`;
+        }
+        return true;
+      }
+
+      function submitUrlScan(form) {
+        const input = form.querySelector('input[name="scan_url"]');
+        if (!input || !input.value.trim()) return false;
+        let url = input.value.trim();
+        if (!url.startsWith('http://') && !url.startsWith('https://')) {
+          input.value = 'http://' + url;
+        }
+        const btn = form.querySelector('button[type="submit"]');
+        if (btn) {
+          btn.disabled = true;
+          btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="spin"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg> Scanning Target...`;
+        }
+        return true;
+      }
+    </script>
+  </body>
+</html>

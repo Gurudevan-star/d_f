@@ -1,0 +1,72 @@
+<resources>
+    <!-- App Branding -->
+    <string name="app_name">CyberSafe</string>
+    <string name="tagline">ஆஃப்லைன் மோசடி மற்றும் ஃபிஷிங் எச்சரிக்கை உதவியாளர்</string>
+
+    <!-- Home Screen -->
+    <string name="welcome_headline">சந்தேகத்திற்கிடமான இணைப்புகள் மற்றும் செய்திகளைச் சரிபார்க்கவும்</string>
+    <string name="welcome_subhead">மோசடிகளைச் சரிபார்க்க எந்த செய்தியையும் அல்லது இணைப்பையும் ஒட்டவும். அனைத்தும் இணைய அணுகல் இல்லாமல் உங்கள் தொலைபேசியிலேயே இயங்கும்.</string>
+    <string name="input_label">சந்தேகத்திற்கிடமான இணைப்பு அல்லது செய்தி</string>
+    <string name="input_placeholder">உதாரணமாக: https://secure-bank-login.xyz அல்லது \'மின் இணைப்பு இன்றிரவு துண்டிக்கப்படும்...\'</string>
+    <string name="btn_paste">ஒட்டுக (Paste)</string>
+    <string name="btn_clear">அழி (Clear)</string>
+    <string name="btn_check">எச்சரிக்கை அறிகுறிகளைச் சரிபார்க்கவும்</string>
+    <string name="btn_check_another">மற்றொரு இணைப்பைச் சரிபார்க்கவும்</string>
+    <string name="privacy_title">100% தொலைபேசியில் மட்டுமே பாதுகாப்பு</string>
+    <string name="privacy_desc">உங்கள் தொலைபேசியை விட்டு எந்தத் தகவலும் வெளியேறாது. விளம்பரங்களோ அல்லது இணைய பதிவேற்றமோ இல்லை.</string>
+
+    <!-- Verdict Screen -->
+    <string name="verdict_title">முடிவு</string>
+    <string name="verdict_dangerous">ஆபத்தானது (Dangerous)</string>
+    <string name="verdict_dangerous_sub">இந்த இணைப்பைத் திறக்காதீர்கள் அல்லது பதிலளிக்காதீர்கள்.</string>
+    <string name="verdict_suspicious">சந்தேகத்திற்கிடமானது (Suspicious)</string>
+    <string name="verdict_suspicious_sub">கவனமாக இருங்கள். எச்சரிக்கையுடன் செயல்படவும்.</string>
+    <string name="verdict_clean">எச்சரிக்கை அறிகுறிகள் எதுவும் இல்லை</string>
+    <string name="verdict_clean_sub">இருப்பினும் விழிப்புடன் இருங்கள். OTP அல்லது PIN எண்களைப் பகிர வேண்டாம்.</string>
+    <string name="verdict_invalid">சரிபார்க்க முடியவில்லை</string>
+    <string name="verdict_invalid_sub">உள்ளிடப்பட்ட உரை காலியாக உள்ளது அல்லது ஆதரிக்கப்படவில்லை.</string>
+
+    <!-- Reasoning & Advice Headers -->
+    <string name="reasons_title_dangerous">இது ஏன் ஆபத்தானது</string>
+    <string name="reasons_title_suspicious">இது ஏன் சந்தேகத்திற்குரியது</string>
+    <string name="reasons_title_clean">முக்கியமான பாதுகாப்பு நினைவூட்டல்கள்</string>
+    <string name="actions_title">இப்போது நீங்கள் என்ன செய்ய வேண்டும்?</string>
+    <string name="details_for_experts">தொழில்நுட்ப விவரங்கள்</string>
+
+    <!-- Common Safety Reasons -->
+    <string name="reason_ip_host">இந்த இணைப்பு உண்மையான நிறுவனப் பெயருக்குப் பதிலாக எண்களைப் பயன்படுத்துகிறது.</string>
+    <string name="reason_brand_mismatch">இந்த இணைப்பு ஒரு நம்பகமான பிராண்ட் எனக் கூறுகிறது, ஆனால் போலி இணையதளத்திற்குச் செல்கிறது.</string>
+    <string name="reason_otp_solicitation">செய்தி உங்கள் OTP அல்லது PIN கேட்கிறது. வங்கிகள் ரகசிய குறியீடுகளை ஒருபோதும் கேட்பதில்லை.</string>
+    <string name="reason_upi_fraud">UPI-இல் பணம் பெற நீங்கள் PIN உள்ளிடவோ அல்லது QR குறியீட்டை ஸ்கேன் செய்யவோ தேவையில்லை.</string>
+    <string name="reason_electricity_threat">மின்சார வாரியம் தனிப்பட்ட எண்களிலிருந்து மின்துண்டிப்பு எச்சரிக்கைகளை அனுப்புவதில்லை.</string>
+    <string name="reason_fake_kyc">வங்கிகள் SMS இணைப்புகள் மூலம் கணக்கை முடக்குவதாக மிரட்டுவதில்லை.</string>
+    <string name="reason_remote_access">AnyDesk போன்ற திரை பகிர்வு செயலிகளைத் தெரியாதவர்கள் கூறும்போது ஒருபோதும் பதிவிறக்காதீர்கள்.</string>
+    <string name="reason_url_shortener">இணைப்பு சுருக்கப்பட்டுள்ளது, இது உண்மையான தளத்தை மறைக்கிறது.</string>
+    <string name="reason_clean_otp_reminder">உண்மையான வங்கிகள் ஒருபோதும் செய்தி மூலம் கடவுச்சொல் அல்லது OTP கேட்பதில்லை.</string>
+    <string name="reason_clean_https_reminder">பூட்டு சின்னம் (HTTPS) இணைப்பைப் பாதுகாக்கிறது; ஆனால் தளம் உண்மையானது என்பதற்கு உத்தரவாதம் இல்லை.</string>
+
+    <!-- Action Next Steps -->
+    <string name="action_do_not_tap">இணைப்புகளைத் தொடாதீர்கள் அல்லது கோப்புகளைப் பதிவிறக்காதீர்கள்.</string>
+    <string name="action_do_not_tap_sub">இந்த செய்தியை உடனடியாக உங்கள் அரட்டையிலிருந்து நீக்கவும்.</string>
+    <string name="action_never_share_otp">OTP, PIN அல்லது அட்டை விவரங்களை ஒருபோதும் பகிராதீர்கள்.</string>
+    <string name="action_never_share_otp_sub">அதிகாரப்பூர்வ நிறுவனங்கள் இவற்றை ஒருபோதும் கேட்காது.</string>
+    <string name="action_compromised_helpline">நீங்கள் ஏற்கனவே வங்கி விவரங்களைப் பகிர்ந்திருந்தால்:</string>
+    <string name="action_compromised_helpline_sub">1930 சைபர் உதவி எண்ணை அழைக்கவும் அல்லது வங்கியைத் தொடர்பு கொண்டு கணக்கை முடக்கவும்.</string>
+
+    <!-- Emergency & Reporting -->
+    <string name="btn_call_1930">1930 சைபர் உதவிக்கு அழைக்கவும்</string>
+    <string name="btn_open_portal">cybercrime.gov.in தளத்தைப் பார்வையிடவும்</string>
+    <string name="btn_share_report">அறிக்கையைப் பகிரவும்</string>
+    <string name="btn_copy_sanitized">பாதுகாப்பான அறிக்கையை நகலெடுக்கவும்</string>
+
+    <!-- Daily Tips -->
+    <string name="daily_tip_header">இன்றைய பாதுகாப்பு குறிப்பு</string>
+    <string name="tip_1_title">வங்கிகள் ஒருபோதும் OTP கேட்பதில்லை</string>
+    <string name="tip_1_desc">வங்கி ஊழியரோ அல்லது காவல்துறையோ ஒருபோதும் உங்கள் OTP அல்லது UPI PIN-ஐக் கேட்க மாட்டார்கள்.</string>
+    <string name="tip_2_title">பூட்டு சின்னம் பாதுகாப்பானது அல்ல</string>
+    <string name="tip_2_desc">பூட்டு சின்னம் (HTTPS) தகவலை மட்டுமே குறியாக்கம் செய்கிறது. போலி தளங்களுக்கும் பூட்டு சின்னம் இருக்கலாம்.</string>
+    <string name="tip_3_title">பணம் பெற PIN தேவையில்லை</string>
+    <string name="tip_3_desc">பணம் பெற நீங்கள் PIN போடவோ QR ஸ்கேன் செய்யவோ தேவையில்லை. PIN போட்டால் உங்கள் பணம் பறிபோகும்.</string>
+    <string name="tip_4_title">திரை பகிர்வு செயலிகளைத் தவிர்க்கவும்</string>
+    <string name="tip_4_desc">AnyDesk, TeamViewer செயலிகள் உங்கள் தொலைபேசித் திரையை அந்நியர்களுக்குக் காட்டி கடவுச்சொற்களைத் திருடக்கூடும்.</string>
+</resources>

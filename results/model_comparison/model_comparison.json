@@ -1,0 +1,323 @@
+{
+  "timestamp": "2026-12-29 19:19:47 UTC",
+  "primary_metric": "F1-score",
+  "dataset_audit": {
+    "status": "VALID",
+    "file_path": "C:\\Users\\315de\\Downloads\\d_f\\data\\benchmark_forensic_dataset.csv",
+    "file_name": "benchmark_forensic_dataset.csv",
+    "sha256": "41bfcc972a6188aac1e607e685cd6d7b012b3ef4d1c227a8ed8a56c9e7cd3014",
+    "num_rows": 200,
+    "num_columns": 14,
+    "columns": [
+      "sample_id",
+      "https",
+      "spf_result",
+      "dkim_result",
+      "dmarc_result",
+      "url_risk",
+      "domain_risk",
+      "number_of_suspicious_words",
+      "reply_to_mismatch",
+      "sender_domain_mismatch",
+      "suspicious_network_indicator",
+      "browser_risk_score",
+      "label",
+      "category"
+    ],
+    "required_features_present": true,
+    "missing_required_features": [],
+    "target_present": true,
+    "total_missing_values": 0,
+    "missing_per_column": {
+      "sample_id": 0,
+      "https": 0,
+      "spf_result": 0,
+      "dkim_result": 0,
+      "dmarc_result": 0,
+      "url_risk": 0,
+      "domain_risk": 0,
+      "number_of_suspicious_words": 0,
+      "reply_to_mismatch": 0,
+      "sender_domain_mismatch": 0,
+      "suspicious_network_indicator": 0,
+      "browser_risk_score": 0,
+      "label": 0,
+      "category": 0
+    },
+    "total_duplicate_rows": 0,
+    "feature_duplicate_rows": 0,
+    "label_distribution": {
+      "1": 100,
+      "0": 100
+    },
+    "category_distribution": {
+      "Legitimate / Authorized Communication": 75,
+      "Malicious Phishing Campaign": 70,
+      "Sophisticated / Compromised Sender Evasion": 30,
+      "Benign Edge Case (Mailing List / Vendor)": 25
+    },
+    "invalid_range_warnings": [],
+    "feature_audit": {
+      "https": {
+        "dtype": "int64",
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.81,
+        "unique_values_count": 2,
+        "non_numeric_count": 0
+      },
+      "spf_result": {
+        "dtype": "int64",
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.565,
+        "unique_values_count": 2,
+        "non_numeric_count": 0
+      },
+      "dkim_result": {
+        "dtype": "int64",
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.55,
+        "unique_values_count": 2,
+        "non_numeric_count": 0
+      },
+      "dmarc_result": {
+        "dtype": "int64",
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.525,
+        "unique_values_count": 2,
+        "non_numeric_count": 0
+      },
+      "url_risk": {
+        "dtype": "int64",
+        "min": 0.0,
+        "max": 98.0,
+        "mean": 47.025,
+        "unique_values_count": 76,
+        "non_numeric_count": 0
+      },
+      "domain_risk": {
+        "dtype": "int64",
+        "min": 0.0,
+        "max": 94.0,
+        "mean": 42.835,
+        "unique_values_count": 77,
+        "non_numeric_count": 0
+      },
+      "number_of_suspicious_words": {
+        "dtype": "int64",
+        "min": 0.0,
+        "max": 12.0,
+        "mean": 3.665,
+        "unique_values_count": 13,
+        "non_numeric_count": 0
+      },
+      "reply_to_mismatch": {
+        "dtype": "int64",
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.405,
+        "unique_values_count": 2,
+        "non_numeric_count": 0
+      },
+      "sender_domain_mismatch": {
+        "dtype": "int64",
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.365,
+        "unique_values_count": 2,
+        "non_numeric_count": 0
+      },
+      "suspicious_network_indicator": {
+        "dtype": "int64",
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.42,
+        "unique_values_count": 2,
+        "non_numeric_count": 0
+      },
+      "browser_risk_score": {
+        "dtype": "float64",
+        "min": 1.0,
+        "max": 98.0,
+        "mean": 47.835,
+        "unique_values_count": 68,
+        "non_numeric_count": 0
+      }
+    }
+  },
+  "split_metadata": {
+    "dataset_path": "C:\\Users\\315de\\Downloads\\d_f\\data\\benchmark_forensic_dataset.csv",
+    "total_samples": 200,
+    "train_samples": 140,
+    "test_samples": 60,
+    "test_size": 0.3,
+    "random_state": 42,
+    "stratified": true,
+    "feature_overlap_count": 0,
+    "leakage_check_passed": true,
+    "train_class_distribution": {
+      "0": 70,
+      "1": 70
+    },
+    "test_class_distribution": {
+      "1": 30,
+      "0": 30
+    }
+  },
+  "selection_verdict": "Top evaluated model by F1-score: Logistic Regression (Scaled L2) (F1=1.0). However, performance difference is small across ['Random Forest (100 Trees Baseline)', 'XGBoost (Gradient Boosted Trees)'] (difference <= 0.02 on this benchmark test partition).",
+  "comparison_table": [
+    {
+      "model_id": "dummy_majority",
+      "model_name": "Majority Class Baseline (Dummy)",
+      "model_type": "baseline",
+      "status": "EVALUATED",
+      "accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": "N/A",
+      "fpr": 0.0,
+      "fnr": 1.0,
+      "latency_ms": 0.7
+    },
+    {
+      "model_id": "logistic_regression",
+      "model_name": "Logistic Regression (Scaled L2)",
+      "model_type": "linear",
+      "status": "EVALUATED",
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "latency_ms": 10.71
+    },
+    {
+      "model_id": "random_forest",
+      "model_name": "Random Forest (100 Trees Baseline)",
+      "model_type": "ensemble_bagging",
+      "status": "EVALUATED",
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "latency_ms": 179.64
+    },
+    {
+      "model_id": "xgboost",
+      "model_name": "XGBoost (Gradient Boosted Trees)",
+      "model_type": "ensemble_boosting",
+      "status": "EVALUATED",
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "latency_ms": 58.5
+    }
+  ],
+  "detailed_candidates": [
+    {
+      "model_id": "dummy_majority",
+      "model_name": "Majority Class Baseline (Dummy)",
+      "model_type": "baseline",
+      "metrics": {
+        "accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": "N/A",
+        "fpr": 0.0,
+        "fnr": 1.0,
+        "confusion_matrix": {
+          "tn": 30,
+          "fp": 0,
+          "fn": 30,
+          "tp": 0,
+          "total": 60
+        }
+      },
+      "inference_latency_ms": 0.7,
+      "status": "EVALUATED"
+    },
+    {
+      "model_id": "logistic_regression",
+      "model_name": "Logistic Regression (Scaled L2)",
+      "model_type": "linear",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "confusion_matrix": {
+          "tn": 30,
+          "fp": 0,
+          "fn": 0,
+          "tp": 30,
+          "total": 60
+        }
+      },
+      "inference_latency_ms": 10.71,
+      "status": "EVALUATED"
+    },
+    {
+      "model_id": "random_forest",
+      "model_name": "Random Forest (100 Trees Baseline)",
+      "model_type": "ensemble_bagging",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "confusion_matrix": {
+          "tn": 30,
+          "fp": 0,
+          "fn": 0,
+          "tp": 30,
+          "total": 60
+        }
+      },
+      "inference_latency_ms": 179.64,
+      "status": "EVALUATED"
+    },
+    {
+      "model_id": "xgboost",
+      "model_name": "XGBoost (Gradient Boosted Trees)",
+      "model_type": "ensemble_boosting",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "confusion_matrix": {
+          "tn": 30,
+          "fp": 0,
+          "fn": 0,
+          "tp": 30,
+          "total": 60
+        }
+      },
+      "inference_latency_ms": 58.5,
+      "status": "EVALUATED"
+    }
+  ]
+}

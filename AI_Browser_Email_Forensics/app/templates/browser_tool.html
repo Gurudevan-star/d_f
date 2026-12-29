@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% set active_page = "browser" %}
+
+{% block title %}Browser Forensics — Cyber Forensics Workstation{% endblock %}
+
+{% block breadcrumb %}
+  <a href="/dashboard" class="breadcrumb-link">Dashboard</a>
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+  <span>Browser Forensics</span>
+{% endblock %}
+
+{% block content %}
+<div class="tool-page">
+  <div class="tool-page-header">
+    <div class="tool-page-icon tool-icon-browser">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+      </svg>
+    </div>
+    <div>
+      <h1 class="tool-page-title">Browser Forensics</h1>
+      <p class="tool-page-subtitle">Extract and analyze browsing history, detect suspicious domains, and identify credential leaks.</p>
+    </div>
+  </div>
+
+  <form method="POST" action="/analyze-browser" enctype="multipart/form-data" onsubmit="return submitBrowserInvestigation(this)">
+    <input type="hidden" id="browser-source-input" name="browser_source" value="live">
+    <input type="hidden" id="browser-choice-input" name="browser_choice" value="auto">
+
+    <!-- Authorization -->
+    <div class="compliance-banner">
+      <label>
+        <input type="checkbox" id="browser-consent" name="consent" value="yes" checked>
+        <span>
+          <strong>Authorization:</strong> I authorize reading local browser history databases on this machine for threat analysis. No external transmissions.
+        </span>
+      </label>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="tab-strip">
+      <button type="button" class="tab-trigger browser-tab-btn active" id="btn-browser-live" onclick="switchSubTab('browser', 'live')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Live Extraction
+      </button>
+      <button type="button" class="tab-trigger browser-tab-btn" id="btn-browser-upload" onclick="switchSubTab('browser', 'upload')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Upload History File
+      </button>
+      <button type="button" class="tab-trigger browser-tab-btn" id="btn-browser-paste" onclick="switchSubTab('browser', 'paste')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+        Paste URLs
+      </button>
+    </div>
+
+    <!-- Tab 1: Live Extraction -->
+    <div class="tab-pane browser-pane active" id="pane-browser-live">
+      <label class="form-label">Select Browser:</label>
+      <div class="browser-telemetry-grid">
+        <div class="telemetry-target-card selected" id="target-card-auto" onclick="selectBrowserTarget('auto')">
+          <div class="target-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="target-info">
+            <div class="target-title">Auto-Detect</div>
+            <div class="target-meta">Scans all available browsers</div>
+          </div>
+          <span class="target-status-pill pill-detected">AUTO</span>
+        </div>
+
+        {% if installed_browsers %}
+          {% for b in installed_browsers %}
+            <div class="telemetry-target-card" id="target-card-{{ b.id }}" onclick="selectBrowserTarget('{{ b.id }}')">
+              <div class="target-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <div class="target-info">
+                <div class="target-title">{{ b.name }}</div>
+                <div class="target-meta">{% if b.available %}Available{% else %}Not found{% endif %}</div>
+              </div>
+              <span class="target-status-pill {% if b.available %}pill-detected{% else %}pill-missing{% endif %}">
+                {% if b.available %}READY{% else %}ABSENT{% endif %}
+              </span>
+            </div>
+          {% endfor %}
+        {% endif %}
+      </div>
+
+      <div style="margin-bottom: 20px; max-width: 280px;">
+        <label class="form-label" for="record-limit-select">Extraction Depth:</label>
+        <select id="record-limit-select" name="record_limit" class="form-select">
+          <option value="50">Last 50 records</option>
+          <option value="100">Last 100 records</option>
+          <option value="200" selected>Last 200 records (Recommended)</option>
+          <option value="500">Last 500 records</option>
+          <option value="0">All available records</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Run Browser Analysis
+      </button>
+    </div>
+
+    <!-- Tab 2: Upload File -->
+    <div class="tab-pane browser-pane" id="pane-browser-upload">
+      <div class="dropzone" id="browser-dropzone" onclick="document.getElementById('browser-file-input').click()">
+        <div class="dropzone-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <div class="dropzone-title">Drop browser history file here or click to browse</div>
+        <div class="dropzone-desc">Accepts Chrome/Edge <code>History</code> (SQLite), Firefox <code>places.sqlite</code>, or CSV/JSON exports</div>
+      </div>
+      <input type="file" id="browser-file-input" name="browser_file" style="display: none;">
+      <div class="file-staged-pill" id="browser-staged-pill"></div>
+
+      <button type="submit" class="btn btn-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Analyze Uploaded File
+      </button>
+    </div>
+
+    <!-- Tab 3: Paste URLs -->
+    <div class="tab-pane browser-pane" id="pane-browser-paste">
+      <div class="form-group">
+        <label class="form-label" for="browser-raw-input">Paste URLs (one per line):</label>
+        <textarea class="form-textarea" id="browser-raw-input" name="browser_raw" placeholder="http://suspicious-site.com/login
+https://bank-update.example.com/verify
+http://paypal-verification.top/signin"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Analyze URLs
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    setupDropzone('browser-dropzone', 'browser-file-input', 'browser-staged-pill');
+  });
+
+  function submitBrowserInvestigation(form) {
+    const consent = form.querySelector('#browser-consent');
+    if (!consent || !consent.checked) {
+      alert('Authorization is required before extracting browser history.');
+      return false;
+    }
+    const btn = form.querySelector('button[type="submit"]');
+    if (btn) {
+      btn.disabled = true;
+      btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="spin"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg> Extracting...`;
+    }
+    return true;
+  }
+</script>
+{% endblock %}

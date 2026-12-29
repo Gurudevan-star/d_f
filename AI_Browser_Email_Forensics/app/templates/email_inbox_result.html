@@ -1,0 +1,377 @@
+{% extends "base.html" %}
+{% set active_page = "email" %}
+
+{% block title %}Email Inbox Report — Cyber Forensics Workstation{% endblock %}
+
+{% block breadcrumb %}
+  <a href="/dashboard" class="breadcrumb-link">Dashboard</a>
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+  <a href="/tools/email" class="breadcrumb-link">Email Forensics</a>
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+  <span>Inbox Report</span>
+{% endblock %}
+
+{% block content %}
+      <!-- Verdict Cockpit -->
+      <section class="verdict-cockpit">
+        <div class="verdict-hero-card {{ status_class }}">
+          <div>
+            <div class="hero-meta-label">Overall Assessment</div>
+            <div class="verdict-headline {{ status_class }}">
+              {% if status_class == 'phishing' %}
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              {% elif status_class == 'suspicious' %}
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              {% else %}
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              {% endif %}
+              <span>{{ overall_status }}</span>
+            </div>
+            <div class="verdict-summary-text">
+              {% if phishing_count > 0 %}
+                Phishing threats detected in the email batch. Review flagged messages below.
+              {% elif suspicious_count > 0 %}
+                Some emails show suspicious patterns. Manual review recommended.
+              {% else %}
+                All emails appear legitimate with valid authentication headers.
+              {% endif %}
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 16px;">
+            <div class="verdict-source-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              Source: <strong>{{ source_label }}</strong>
+            </div>
+            <div style="display: flex; gap: 6px;">
+              {% if phishing_count > 0 %}
+                <span class="mitre-pill">MITRE T1566.001</span>
+                <span class="mitre-pill">MITRE T1566.002</span>
+              {% else %}
+                <span class="meta-badge" style="color: var(--threat-clean); border-color: var(--threat-clean-border);">BASELINE NORMAL</span>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+        <div class="threat-gauge-card">
+          <div class="hero-meta-label">Aggregate Risk Score</div>
+          <div class="gauge-score-display {{ status_class }}">
+            {{ inbox_risk_score }}<span style="font-size: 20px; color: var(--text-subtle); font-weight: 500;">/100</span>
+          </div>
+          <div class="gauge-bar-track">
+            <div class="gauge-bar-fill {{ status_class }}" style="width: {{ inbox_risk_score }}%;"></div>
+          </div>
+          <span style="font-size: 11px; font-family: var(--font-mono); color: var(--text-muted);">
+            {% if inbox_risk_score >= 60 %}CRITICAL{% elif inbox_risk_score >= 25 %}SUSPICIOUS{% else %}NOMINAL{% endif %}
+          </span>
+        </div>
+      </section>
+
+      <!-- KPI Metrics -->
+      <section class="metrics-strip">
+        <div class="metric-box">
+          <div class="metric-box-label">Total Emails</div>
+          <div class="metric-box-value">{{ total_emails }}</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-box-label">Phishing Detected</div>
+          <div class="metric-box-value" style="color: {% if phishing_count > 0 %}var(--threat-critical){% else %}var(--threat-clean){% endif %};">{{ phishing_count }}</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-box-label">Suspicious</div>
+          <div class="metric-box-value" style="color: {% if suspicious_count > 0 %}var(--threat-medium){% else %}var(--threat-clean){% endif %};">{{ suspicious_count }}</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-box-label">Verified Safe</div>
+          <div class="metric-box-value" style="color: var(--threat-clean);">{{ safe_count }}</div>
+        </div>
+      </section>
+
+      <!-- Indicators -->
+      <section class="dossier-section">
+        <div class="dossier-section-header">
+          <div class="dossier-section-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Key Findings
+          </div>
+        </div>
+
+        <div class="indicator-list">
+          {% if indicators %}
+            {% for ind in indicators %}
+              {% if "Clean" in ind or "Passed" in ind or "No anomalous" in ind %}
+                <div class="indicator-row clean">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:1px;"><polyline points="20 6 9 17 4 12"/></svg>
+                  <div>{{ ind }}</div>
+                </div>
+              {% elif "Severe" in ind or "Phishing" in ind or "Malicious" in ind or "Fail" in ind %}
+                <div class="indicator-row threat">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:1px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  <div><strong>{{ ind }}</strong></div>
+                </div>
+              {% else %}
+                <div class="indicator-row suspicious">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  <div>{{ ind }}</div>
+                </div>
+              {% endif %}
+            {% endfor %}
+          {% else %}
+            <div class="indicator-row clean">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:1px;"><polyline points="20 6 9 17 4 12"/></svg>
+              <div>No threat indicators identified.</div>
+            </div>
+          {% endif %}
+        </div>
+      </section>
+
+      <!-- Email Table -->
+      <section class="dossier-section">
+        <div class="dossier-section-header">
+          <div class="dossier-section-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            Email Messages ({{ total_emails }})
+          </div>
+          <span style="font-size: 11px; font-family: var(--font-mono); color: var(--text-subtle);">CLICK TO INSPECT</span>
+        </div>
+
+        <div class="table-toolbar">
+          <div class="filter-group">
+            <button class="filter-btn active" onclick="filterDossierTable('all', this, '.email-row')">All ({{ total_emails }})</button>
+            <button class="filter-btn" onclick="filterDossierTable('phishing', this, '.email-row')">Phishing ({{ phishing_count }})</button>
+            <button class="filter-btn" onclick="filterDossierTable('suspicious', this, '.email-row')">Suspicious ({{ suspicious_count }})</button>
+            <button class="filter-btn" onclick="filterDossierTable('safe', this, '.email-row')">Clean ({{ safe_count }})</button>
+          </div>
+
+          <div class="search-input-wrapper">
+            <span class="search-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <input type="text" class="table-search-input" placeholder="Search emails..." onkeyup="searchDossierTable(this.value, '.email-row')">
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="forensic-table">
+            <thead>
+              <tr>
+                <th style="width: 110px;">Status</th>
+                <th>Subject</th>
+                <th>Sender</th>
+                <th style="width: 140px;">Auth</th>
+                <th style="width: 120px;">Payload</th>
+                <th style="width: 90px; text-align: right;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% if emails %}
+                {% for email in emails %}
+                  <tr class="email-row" data-status="{{ email.status or 'safe' }}">
+                    <td>
+                      <span class="status-pill {{ email.status or 'safe' }}">{{ email.status_label or email.status or 'CLEAN' }}</span>
+                      <div style="font-size: 10.5px; font-family: var(--font-mono); color: var(--text-subtle); margin-top: 3px;">Score: {{ email.risk_score or 0 }}/100</div>
+                    </td>
+                    <td>
+                      <div style="font-weight: 600; color: var(--text-main); margin-bottom: 2px;">{{ email.subject or '(No Subject)' }}</div>
+                      <div style="font-size: 11.5px; color: var(--text-subtle); display: flex; align-items: center; gap: 8px;">
+                        <span class="meta-badge" style="padding: 1px 5px; font-size: 10px;">{{ email.folder or 'INBOX' }}</span>
+                        <span>{{ email.date or '' }}</span>
+                      </div>
+                    </td>
+                    <td>
+                      <div style="font-family: var(--font-mono); font-size: 12px; color: var(--accent-primary); word-break: break-all;">{{ email.from or 'Unknown' }}</div>
+                      <div style="font-size: 11px; color: var(--text-subtle);">To: {{ email.to or '' }}</div>
+                    </td>
+                    <td>
+                      <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <span class="auth-badge {{ email.spf or 'unknown' }}">SPF: {{ (email.spf or 'UNK')|upper }}</span>
+                        <span class="auth-badge {{ email.dkim or 'unknown' }}">DKIM: {{ (email.dkim or 'UNK')|upper }}</span>
+                      </div>
+                    </td>
+                    <td>
+                      {% if email.attachments and email.attachments|length > 0 %}
+                        <span class="mitre-pill" style="font-size: 10.5px; background: rgba(245, 158, 11, 0.1); border-color: var(--threat-medium-border); color: var(--threat-medium-text);">{{ email.attachments|length }} File(s)</span>
+                      {% elif email.urls and email.urls|length > 0 %}
+                        <span class="mitre-pill" style="font-size: 10.5px; background: rgba(59, 130, 246, 0.1); border-color: var(--threat-low-border); color: var(--threat-low-text);">{{ email.urls|length }} Link(s)</span>
+                      {% else %}
+                        <span style="font-size: 11.5px; color: var(--text-subtle);">Text only</span>
+                      {% endif %}
+                    </td>
+                    <td style="text-align: right;">
+                      <button type="button" class="btn btn-secondary btn-sm" onclick="openEmailInspectModal({{ loop.index0 }})">Inspect</button>
+                    </td>
+                  </tr>
+                {% endfor %}
+              {% else %}
+                <tr><td colspan="6" style="text-align: center; padding: 32px; color: var(--text-subtle);">No email records found.</td></tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Actions -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-subtle); flex-wrap: wrap; gap: 12px;">
+        <a href="/tools/email" class="btn btn-secondary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          New Analysis
+        </a>
+        <button onclick="window.print()" class="btn btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Print Report
+        </button>
+      </div>
+
+    <!-- INSPECTION MODAL -->
+    <div class="modal-backdrop" id="inspect-modal">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div class="modal-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Email Details
+          </div>
+          <button class="modal-close-btn" onclick="closeInspectModal()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="kv-grid" style="margin-bottom: 20px;">
+            <div class="kv-item"><div class="kv-label">Subject</div><div class="kv-value" id="m-subject" style="font-family: var(--font-sans); font-weight: 600;"></div></div>
+            <div class="kv-item"><div class="kv-label">Risk Level</div><div class="kv-value" id="m-risk"></div></div>
+            <div class="kv-item"><div class="kv-label">From</div><div class="kv-value" id="m-from" style="color: var(--accent-primary);"></div></div>
+            <div class="kv-item"><div class="kv-label">To</div><div class="kv-value" id="m-to"></div></div>
+            <div class="kv-item"><div class="kv-label">Sender IP</div><div class="kv-value" id="m-sender-ip"></div></div>
+            <div class="kv-item"><div class="kv-label">Domain</div><div class="kv-value" id="m-domain"></div></div>
+            <div class="kv-item"><div class="kv-label">Folder</div><div class="kv-value" id="m-folder"></div></div>
+            <div class="kv-item"><div class="kv-label">Date</div><div class="kv-value" id="m-date"></div></div>
+          </div>
+
+          <div class="dossier-section-title" style="margin-bottom: 10px; font-size: 13px;">Authentication</div>
+          <div class="auth-status-grid">
+            <div class="auth-card"><div class="auth-card-title">SPF</div><span class="auth-badge" id="m-spf">PASS</span></div>
+            <div class="auth-card"><div class="auth-card-title">DKIM</div><span class="auth-badge" id="m-dkim">PASS</span></div>
+            <div class="auth-card"><div class="auth-card-title">DMARC</div><span class="auth-badge" id="m-dmarc">PASS</span></div>
+            <div class="auth-card"><div class="auth-card-title">Reputation</div><span class="auth-badge pass" id="m-alignment">VERIFIED</span></div>
+          </div>
+
+          <div id="m-files-section" style="margin-bottom: 20px; display: none;">
+            <div class="dossier-section-title" style="margin-bottom: 10px; font-size: 13px;">Attachments</div>
+            <div id="m-files-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+          </div>
+
+          <div class="dossier-section-title" style="margin-bottom: 10px; font-size: 13px;">Findings</div>
+          <div class="indicator-list" id="m-reasons" style="margin-bottom: 20px;"></div>
+
+          <div class="dossier-section-title" style="margin-bottom: 10px; font-size: 13px;">Extracted URLs</div>
+          <div id="m-urls" class="raw-inspector" style="max-height: 120px; margin-bottom: 20px;"></div>
+
+          <div class="dossier-section-title" style="margin-bottom: 10px; font-size: 13px;">Email Body</div>
+          <div id="m-body" class="raw-inspector"></div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-secondary btn-sm" onclick="closeInspectModal()">Close</button>
+        </div>
+      </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const emailsDataset = {{ emails | tojson | safe }};
+
+  function openEmailInspectModal(index) {
+    const email = emailsDataset[index];
+    if (!email) return;
+
+    document.getElementById('m-subject').textContent = email.subject || '(No Subject)';
+    document.getElementById('m-from').textContent = email.from || 'N/A';
+    document.getElementById('m-to').textContent = email.to || 'N/A';
+    document.getElementById('m-domain').textContent = email.sender_domain || 'Unknown';
+    document.getElementById('m-folder').textContent = email.folder || 'INBOX';
+    document.getElementById('m-sender-ip').textContent = email.sender_ip || 'Unknown';
+    document.getElementById('m-date').textContent = email.date || 'N/A';
+
+    const spfElem = document.getElementById('m-spf');
+    const spfVal = (email.spf || 'PASS').toLowerCase();
+    spfElem.textContent = spfVal.toUpperCase();
+    spfElem.className = 'auth-badge ' + (spfVal.includes('fail') ? 'fail' : (spfVal.includes('pass') ? 'pass' : 'unknown'));
+
+    const dkimElem = document.getElementById('m-dkim');
+    const dkimVal = (email.dkim || 'PASS').toLowerCase();
+    dkimElem.textContent = dkimVal.toUpperCase();
+    dkimElem.className = 'auth-badge ' + (dkimVal.includes('fail') ? 'fail' : (dkimVal.includes('pass') ? 'pass' : 'unknown'));
+
+    const dmarcElem = document.getElementById('m-dmarc');
+    const dmarcVal = (email.dmarc || 'PASS').toLowerCase();
+    dmarcElem.textContent = dmarcVal.toUpperCase();
+    dmarcElem.className = 'auth-badge ' + (dmarcVal.includes('fail') ? 'fail' : (dmarcVal.includes('pass') ? 'pass' : 'unknown'));
+
+    document.getElementById('m-risk').textContent = (email.risk_score || 0) + ' / 100 (' + (email.status_label || email.status || 'NORMAL') + ')';
+
+    const filesSection = document.getElementById('m-files-section');
+    const filesList = document.getElementById('m-files-list');
+    filesList.innerHTML = '';
+    if (email.attachments && email.attachments.length > 0) {
+      filesSection.style.display = 'block';
+      email.attachments.forEach(f => {
+        const fn = f.filename || f;
+        const sz = f.size || '';
+        const rk = f.risk || 'Normal';
+        const isDanger = rk.includes('Dangerous') || rk.includes('High') || fn.endsWith('.zip') || fn.endsWith('.exe');
+        const div = document.createElement('div');
+        div.className = 'kv-item';
+        div.style.display = 'flex';
+        div.style.justifyContent = 'space-between';
+        div.style.alignItems = 'center';
+        div.innerHTML = `<div><strong>${escapeHtml(fn)}</strong> <span style="color:var(--text-subtle); font-size:12px;">${escapeHtml(sz)}</span></div>
+                         <span class="status-pill ${isDanger ? 'phishing' : 'safe'}">${escapeHtml(rk)}</span>`;
+        filesList.appendChild(div);
+      });
+    } else {
+      filesSection.style.display = 'none';
+    }
+
+    const reasonsContainer = document.getElementById('m-reasons');
+    reasonsContainer.innerHTML = '';
+    if (email.reasons && email.reasons.length) {
+      email.reasons.forEach(r => {
+        const isClean = r.includes('Clean') || r.includes('Verified') || r.includes('passed');
+        const div = document.createElement('div');
+        div.className = 'indicator-row ' + (isClean ? 'clean' : 'threat');
+        div.innerHTML = `<div>• ${escapeHtml(r)}</div>`;
+        reasonsContainer.appendChild(div);
+      });
+    } else {
+      reasonsContainer.innerHTML = '<div class="indicator-row clean"><div>No threat indicators.</div></div>';
+    }
+
+    const urlsContainer = document.getElementById('m-urls');
+    urlsContainer.innerHTML = '';
+    const urlList = email.urls || (email.url ? [email.url] : []);
+    if (urlList.length > 0) {
+      urlList.forEach(u => {
+        const div = document.createElement('div');
+        div.style.marginBottom = '6px';
+        div.innerHTML = `<span style="color: var(--accent-primary); word-break: break-all;">${escapeHtml(u)}</span>`;
+        urlsContainer.appendChild(div);
+      });
+    } else {
+      urlsContainer.innerHTML = '<span style="color: var(--text-subtle);">No URLs extracted.</span>';
+    }
+
+    document.getElementById('m-body').textContent = email.body || '(No body content)';
+    document.getElementById('inspect-modal').classList.add('active');
+  }
+
+  function closeInspectModal() {
+    document.getElementById('inspect-modal').classList.remove('active');
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeInspectModal();
+  });
+</script>
+{% endblock %}

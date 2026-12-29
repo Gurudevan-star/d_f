@@ -1,0 +1,71 @@
+{
+  "active_model": "random_forest",
+  "models": {
+    "logistic_regression": {
+      "model_name": "Logistic Regression (Scaled L2)",
+      "version": "1.0.0",
+      "training_timestamp": "2026-12-29 19:19:45 UTC",
+      "file": "C:\\Users\\315de\\Downloads\\d_f\\models\\logistic_regression\\logistic_regression_model.joblib",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "confusion_matrix": {
+          "tn": 30,
+          "fp": 0,
+          "fn": 0,
+          "tp": 30,
+          "total": 60
+        }
+      }
+    },
+    "random_forest": {
+      "model_name": "Random Forest Classifier (100 Trees Baseline)",
+      "version": "1.0.0",
+      "training_timestamp": "2026-12-29 19:19:46 UTC",
+      "file": "C:\\Users\\315de\\Downloads\\d_f\\models\\random_forest\\random_forest_model.joblib",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "confusion_matrix": {
+          "tn": 30,
+          "fp": 0,
+          "fn": 0,
+          "tp": 30,
+          "total": 60
+        }
+      }
+    },
+    "xgboost": {
+      "model_name": "XGBoost Classifier (Gradient Boosted Trees)",
+      "version": "1.0.0",
+      "training_timestamp": "2026-12-29 19:19:46 UTC",
+      "file": "C:\\Users\\315de\\Downloads\\d_f\\models\\xgboost\\xgboost_model.joblib",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "confusion_matrix": {
+          "tn": 30,
+          "fp": 0,
+          "fn": 0,
+          "tp": 30,
+          "total": 60
+        }
+      }
+    }
+  }
+}

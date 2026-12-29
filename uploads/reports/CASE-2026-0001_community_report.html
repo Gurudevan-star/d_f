@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Community Cybercrime Evidence Assistance Report - CASE-2026-0001</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #f8fafc; color: #1e293b; margin: 0; padding: 30px; }
+    .container { max-width: 850px; margin: 0 auto; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); padding: 40px; }
+    .header { border-bottom: 2px solid #e2e8f0; padding-bottom: 20px; margin-bottom: 25px; }
+    .header h1 { margin: 0 0 6px 0; color: #0f172a; font-size: 24px; }
+    .header .sub { color: #64748b; font-size: 14px; }
+    .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+    .card h2 { color: #0f172a; font-size: 16px; margin-top: 0; margin-bottom: 12px; }
+    .danger-box { background: #fef2f2; border-left: 4px solid #ef4444; padding: 16px; border-radius: 6px; }
+    .warn-box { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 16px; border-radius: 6px; }
+    .safe-box { background: #f0fdf4; border-left: 4px solid #10b981; padding: 16px; border-radius: 6px; }
+    ul { margin: 8px 0; padding-left: 20px; line-height: 1.6; }
+    details { background: #f1f5f9; padding: 12px 16px; border-radius: 6px; margin-top: 15px; cursor: pointer; }
+    summary { font-weight: 600; color: #334155; }
+    .steps-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 18px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div style="font-size: 12px; font-weight: bold; color: #2563eb; letter-spacing: 0.5px; margin-bottom: 4px;">COMMUNITY CYBERCRIME ASSISTANCE INITIATIVE</div>
+      <h1>Incident Assistance & Evidence Summary</h1>
+      <div class="sub">Case Reference: <strong>CASE-2026-0001</strong> &bull; Incident Type: <strong>Phishing</strong> &bull; Date: 2026-08-01 10:20:00 UTC</div>
+    </div>
+
+    <!-- 1. What Happened -->
+    <div class="card">
+      <h2>1. Incident Summary</h2>
+      <p><strong>What you reported:</strong><br>[SYNTHETIC DEMONSTRATION DATA] Automated end-to-end verification case simulating an urgent financial lure email, browser link traversal, and network destination telemetry.</p>
+      <div class="danger-box" style="margin-top: 15px;">
+        <div style="font-size: 17px; font-weight: bold; margin-bottom: 4px;">Assessment: High Risk Cybercrime Indicator Detected</div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.5;">The analyzed artifacts contain indicators consistent with suspicious/phishing activity designed to compromise account credentials or sensitive data. Do NOT click any links, open attachments, or reply.</p>
+      </div>
+    </div>
+
+    <!-- 2. What the System Observed in Plain English -->
+    <div class="card">
+      <h2>2. What the System Observed</h2>
+      <p style="font-size: 14px; color: #475569;">Our automated analysis checked your evidence for deceptive signs and security irregularities:</p>
+      <ul>
+        <li style="margin-bottom: 8px;">Observed indicator: SPF validation failed (unauthorized sending IP / missing SPF record)</li><li style="margin-bottom: 8px;">Observed indicator: DKIM digital signature failed verification</li><li style="margin-bottom: 8px;">Observed indicator: DMARC domain policy alignment failed</li><li style="margin-bottom: 8px;">Observed indicator: Reply-To header domain conflicts with From header domain</li><li style="margin-bottom: 8px;">Observed indicator: Sender envelope domain conflicts with Return-Path domain</li><li style="margin-bottom: 8px;">Observed indicator: High lexical URL risk score: 85/100</li><li style="margin-bottom: 8px;">Observed indicator: High domain lexical/reputation risk score: 80/100</li><li style="margin-bottom: 8px;">The message uses artificial urgency (threats of account suspension, deadlines) to pressure you into acting without thinking.</li><li style="margin-bottom: 8px;">Observed indicator: Suspicious network telemetry: non-standard port or direct-IP host request detected</li><li style="margin-bottom: 8px;">Observed indicator: High browser history forensic risk score: 85/100</li><li style="margin-bottom: 8px;">Observed indicator: A URL extracted from suspicious email (https://login-verify-secure-bank.net/account/login) was actively visited in browser history. This establishes direct victim interaction with the lure.</li><li style="margin-bottom: 8px;">Observed indicator: Domain 'login-verify-secure-bank.net' was detected across multiple forensic vectors: [DNS_QUERY, DOMAIN_DETECTED, IP_DETECTED, NETWORK_CONNECTION, URL_EXTRACTED, URL_VISITED]. Confirms cross-vector consistency of suspicious host artifact.</li><li style="margin-bottom: 8px;">Observed indicator: DNS query for host 'login-verify-secure-bank.net' directly matches the target host in subsequent network connection flow to destination IP 8.8.8.8.</li><li style="margin-bottom: 8px;">Observed indicator: DNS query for host 'login-verify-secure-bank.net' directly matches the target host in subsequent network connection flow to destination IP 45.33.11.9.</li><li style="margin-bottom: 8px;">Observed indicator: DNS query for host 'login-verify-secure-bank.net' directly matches the target host in subsequent network connection flow to destination IP 45.33.11.9.</li><li style="margin-bottom: 8px;">Observed indicator: Temporal proximity detected: URL_VISITED occurred 135s after email receipt (2026-08-01 10:00:00 UTC). Fits rapid phishing delivery and user interaction timeframe (window: 900s).</li><li style="margin-bottom: 8px;">Observed indicator: Temporal proximity detected: URL_VISITED occurred 190s after email receipt (2026-08-01 10:00:00 UTC). Fits rapid phishing delivery and user interaction timeframe (window: 900s).</li><li style="margin-bottom: 8px;">Observed indicator: Temporal proximity detected: NETWORK_CONNECTION occurred 134s after email receipt (2026-08-01 10:00:00 UTC). Fits rapid phishing delivery and user interaction timeframe (window: 900s).</li><li style="margin-bottom: 8px;">Observed indicator: Temporal proximity detected: NETWORK_CONNECTION occurred 135s after email receipt (2026-08-01 10:00:00 UTC). Fits rapid phishing delivery and user interaction timeframe (window: 900s).</li><li style="margin-bottom: 8px;">Observed indicator: Temporal proximity detected: NETWORK_CONNECTION occurred 190s after email receipt (2026-08-01 10:00:00 UTC). Fits rapid phishing delivery and user interaction timeframe (window: 900s).</li>
+      </ul>
+
+      <details>
+        <summary>Technical Details (For Law Enforcement or Cyber Investigators)</summary>
+        <div style="margin-top: 10px; font-size: 13px; color: #334155; line-height: 1.5;">
+          <p><strong>Model Inference:</strong> Phishing (Risk Score: 100/100)</p>
+          <p><strong>Correlations Detected:</strong> 10 cross-artifact rules triggered.</p>
+          <p><strong>Evidence Items Cataloged:</strong> 3</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- 3. Evidence Submitted & Preservation -->
+    <div class="card">
+      <h2>3. Evidence Preservation Certificate</h2>
+      <p style="font-size: 14px; color: #475569;">Your submitted digital evidence has been cataloged and cryptographically preserved with SHA-256 integrity timestamps:</p>
+      <ul>
+        <li><strong>synthetic_phishing_email.eml</strong> &bull; Size: 691 bytes &bull; <code style="font-size: 11px;">SHA-256: 58c89e93d74c7a6a2d6097df...</code></li><li><strong>synthetic_browser_history.csv</strong> &bull; Size: 302 bytes &bull; <code style="font-size: 11px;">SHA-256: ace4bf292cd09a82d89140e3...</code></li><li><strong>synthetic_network_traffic.csv</strong> &bull; Size: 313 bytes &bull; <code style="font-size: 11px;">SHA-256: 6bd9dde8257f38d359c2917d...</code></li>
+      </ul>
+      <p style="font-size: 12.5px; color: #64748b; margin-top: 12px;">This digital fingerprint proves that the evidence was preserved exactly as received and has not been altered.</p>
+    </div>
+
+    <!-- 4. Recommended Next Steps -->
+    <div class="steps-box">
+      <h3 style="color: #1e40af; margin-top: 0; font-size: 16px;">Recommended Protective Actions</h3>
+      <ol style="padding-left: 20px; line-height: 1.6; font-size: 14px;">
+        <li><strong>Do not interact:</strong> Avoid opening any attachments or clicking any links from this sender.</li>
+        <li><strong>If you entered credentials:</strong> Immediately change your password directly on the official service website (not using any link from the message), and enable Two-Factor Authentication (2FA).</li>
+        <li><strong>If you sent money:</strong> Contact your financial institution's fraud department immediately and reference this incident evidence report.</li>
+        <li><strong>Report to authorities:</strong> You can provide this generated report to your local cybercrime portal or consumer protection agency as technical documentation.</li>
+      </ol>
+    </div>
+
+    <!-- 5. Limitations -->
+    <div style="margin-top: 25px; font-size: 12px; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 15px;">
+      <strong>Notice:</strong> This report is an analytical assistance document created to help citizens understand potential cyber incident evidence. It provides technical observations and does not constitute a legal determination of guilt or criminal attribution.
+    </div>
+  </div>
+</body>
+</html>

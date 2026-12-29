@@ -1,0 +1,198 @@
+{
+  "status": "EXPERIMENT EXECUTED",
+  "executed": true,
+  "experiment_timestamp": "2026-12-29 19:19:50 UTC",
+  "random_seed": 42,
+  "test_size": 0.3,
+  "total_samples": 200,
+  "test_samples": 60,
+  "table": [
+    {
+      "configuration": "Full Model (Fused Cross-Vector)",
+      "description": "Baseline full multi-vector forensic model",
+      "features_used": 11,
+      "feature_names": [
+        "https",
+        "spf_result",
+        "dkim_result",
+        "dmarc_result",
+        "url_risk",
+        "domain_risk",
+        "number_of_suspicious_words",
+        "reply_to_mismatch",
+        "sender_domain_mismatch",
+        "suspicious_network_indicator",
+        "browser_risk_score"
+      ],
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "roc_auc": 1.0,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "confusion_matrix": {
+        "tn": 30,
+        "fp": 0,
+        "fn": 0,
+        "tp": 30
+      },
+      "latency_ms": 199.02
+    },
+    {
+      "configuration": "Without Email Vector",
+      "description": "Removes SPF, DKIM, DMARC, and Reply-To mismatches",
+      "features_used": 6,
+      "feature_names": [
+        "https",
+        "url_risk",
+        "domain_risk",
+        "number_of_suspicious_words",
+        "suspicious_network_indicator",
+        "browser_risk_score"
+      ],
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "roc_auc": 1.0,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "confusion_matrix": {
+        "tn": 30,
+        "fp": 0,
+        "fn": 0,
+        "tp": 30
+      },
+      "latency_ms": 194.97,
+      "delta_f1_vs_full": 0.0
+    },
+    {
+      "configuration": "Without Browser Vector",
+      "description": "Removes Browser history risk score and domain visit indicators",
+      "features_used": 9,
+      "feature_names": [
+        "https",
+        "spf_result",
+        "dkim_result",
+        "dmarc_result",
+        "url_risk",
+        "number_of_suspicious_words",
+        "reply_to_mismatch",
+        "sender_domain_mismatch",
+        "suspicious_network_indicator"
+      ],
+      "f1": 0.9836,
+      "precision": 0.9677,
+      "recall": 1.0,
+      "roc_auc": 1.0,
+      "accuracy": 0.9833,
+      "fpr": 0.0333,
+      "fnr": 0.0,
+      "confusion_matrix": {
+        "tn": 29,
+        "fp": 1,
+        "fn": 0,
+        "tp": 30
+      },
+      "latency_ms": 174.69,
+      "delta_f1_vs_full": -0.0164
+    },
+    {
+      "configuration": "Without URL Vector",
+      "description": "Removes HTTPS and suspicious URL lexical structure scores",
+      "features_used": 9,
+      "feature_names": [
+        "spf_result",
+        "dkim_result",
+        "dmarc_result",
+        "domain_risk",
+        "number_of_suspicious_words",
+        "reply_to_mismatch",
+        "sender_domain_mismatch",
+        "suspicious_network_indicator",
+        "browser_risk_score"
+      ],
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "roc_auc": 1.0,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "confusion_matrix": {
+        "tn": 30,
+        "fp": 0,
+        "fn": 0,
+        "tp": 30
+      },
+      "latency_ms": 218.13,
+      "delta_f1_vs_full": 0.0
+    },
+    {
+      "configuration": "Without Network Vector",
+      "description": "Removes Network host patterns and destination IP subnet indicators",
+      "features_used": 10,
+      "feature_names": [
+        "https",
+        "spf_result",
+        "dkim_result",
+        "dmarc_result",
+        "url_risk",
+        "domain_risk",
+        "number_of_suspicious_words",
+        "reply_to_mismatch",
+        "sender_domain_mismatch",
+        "browser_risk_score"
+      ],
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "roc_auc": 1.0,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "confusion_matrix": {
+        "tn": 30,
+        "fp": 0,
+        "fn": 0,
+        "tp": 30
+      },
+      "latency_ms": 209.69,
+      "delta_f1_vs_full": 0.0
+    },
+    {
+      "configuration": "Without NLP Vector",
+      "description": "Removes NLP urgency and credential harvesting language keywords",
+      "features_used": 10,
+      "feature_names": [
+        "https",
+        "spf_result",
+        "dkim_result",
+        "dmarc_result",
+        "url_risk",
+        "domain_risk",
+        "reply_to_mismatch",
+        "sender_domain_mismatch",
+        "suspicious_network_indicator",
+        "browser_risk_score"
+      ],
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "roc_auc": 1.0,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "confusion_matrix": {
+        "tn": 30,
+        "fp": 0,
+        "fn": 0,
+        "tp": 30
+      },
+      "latency_ms": 234.14,
+      "delta_f1_vs_full": 0.0
+    }
+  ],
+  "conclusion": "Empirical results demonstrate the detection performance impact when isolating individual forensic vectors vs fusing all 5 vectors into a cross-vector pipeline."
+}

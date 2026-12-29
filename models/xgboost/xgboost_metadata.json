@@ -1,0 +1,48 @@
+{
+  "model_name": "XGBoost Classifier (Gradient Boosted Trees)",
+  "model_type": "xgboost",
+  "version": "1.0.0",
+  "training_timestamp": "2026-12-29 19:19:46 UTC",
+  "dataset_hash": "41bfcc972a6188aac1e607e685cd6d7b012b3ef4d1c227a8ed8a56c9e7cd3014",
+  "feature_schema": [
+    "https",
+    "spf_result",
+    "dkim_result",
+    "dmarc_result",
+    "url_risk",
+    "domain_risk",
+    "number_of_suspicious_words",
+    "reply_to_mismatch",
+    "sender_domain_mismatch",
+    "suspicious_network_indicator",
+    "browser_risk_score"
+  ],
+  "feature_count": 11,
+  "uses_scaled_features": false,
+  "hyperparameters": {
+    "n_estimators": 100,
+    "max_depth": 4,
+    "learning_rate": 0.1,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "random_state": 42,
+    "eval_metric": "logloss"
+  },
+  "evaluation_metrics": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "fpr": 0.0,
+    "fnr": 0.0,
+    "confusion_matrix": {
+      "tn": 30,
+      "fp": 0,
+      "fn": 0,
+      "tp": 30,
+      "total": 60
+    }
+  },
+  "model_file": "C:\\Users\\315de\\Downloads\\d_f\\models\\xgboost\\xgboost_model.joblib"
+}

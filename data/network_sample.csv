@@ -1,0 +1,4 @@
+timestamp,src_ip,dst_ip,protocol,host,dns_query
+2026-08-01 10:00:00,192.168.1.10,45.33.11.9,HTTP,login-bank.example.com,login-bank.example.com
+2026-08-01 10:05:00,192.168.1.10,8.8.8.8,DNS,example.com,example.com
+2026-08-01 10:23:00,192.168.1.10,172.217.167.78,HTTPS,google.com,google.com

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <script>try{localStorage.setItem('dfir_theme','light');}catch(e){}</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ML Model Comparison | DFIR Forensic Workstation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="http://127.0.0.1:5000/static/css/forensics.css">
+  </head>
+  <body>
+    <!-- Top Bar -->
+    <header class="app-header">
+      <div class="top-bar-meta">
+        <div class="meta-group">
+          <span class="meta-badge pulse">LOCAL AIR-GAPPED WORKSTATION</span>
+          <span class="meta-badge">ML SUBSYSTEM v2.0</span>
+          <span class="meta-badge">EVALUATION: <strong>EMPIRICAL BENCHMARK</strong></span>
+        </div>
+        <div class="meta-group">
+          <a href="/" class="meta-badge" style="color: var(--accent-primary); text-decoration: none;">&larr; Return to Workstation</a>
+          <span class="meta-badge" style="color: var(--threat-clean); border-color: var(--threat-clean-border);">STATUS: REPRODUCIBLE</span>
+        </div>
+      </div>
+
+      <div class="main-nav">
+        <div class="brand-container">
+          <div class="brand-logo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+              <line x1="8" y1="21" x2="16" y2="21"/>
+              <line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">
+              COMPARATIVE MACHINE LEARNING ARCHITECTURE
+              <span class="brand-tag">3-MODEL EVALUATION</span>
+            </div>
+            <div class="brand-subtitle">Empirical Comparison: Logistic Regression vs. Random Forest vs. XGBoost on Fused Cross-Vector Dataset</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <a href="/ml-ablation" class="btn btn-secondary btn-sm">Vector Ablation</a>
+          <a href="/shap" class="btn btn-secondary btn-sm">SHAP Explainability</a>
+          <a href="/viva-audit" class="btn btn-secondary btn-sm">Viva Safety Audit</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content" style="max-width: 1200px; margin: 0 auto; padding: 24px;">
+
+      <!-- Dataset Provenance Box -->
+      <section class="card" style="margin-bottom: 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <h2 style="font-size: 16px; font-weight: 700; color: var(--accent-primary); margin-bottom: 4px;">
+              Evaluation Dataset & Integrity Provenance
+            </h2>
+            <p style="font-size: 13px; color: var(--text-muted); margin: 0;">
+              Source: <code>benchmark_forensic_dataset.csv</code> &bull; Verified SHA-256: 
+              <code style="font-size: 11px;">41bfcc972a6188aac1e607e685cd6d7b012b3ef4d1c227a8ed8a56c9e7cd3014</code>
+            </p>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <span class="meta-badge">Samples: <strong>200</strong></span>
+            <span class="meta-badge">Holdout Test: <strong>60</strong> (30.0%)</span>
+            <span class="meta-badge" style="color: var(--threat-clean);">Leakage Overlap: <strong>0</strong></span>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px;">
+          <div style="background: var(--bg-surface); padding: 12px 14px; border-radius: 6px; border: 1px solid var(--border-subtle);">
+            <div style="font-size: 11px; color: var(--text-subtle); text-transform: uppercase;">Class Balance (Total)</div>
+            <div style="font-size: 14px; font-weight: 600; margin-top: 4px; font-family: var(--font-mono);">
+              Legitimate: 100 | Phishing: 100
+            </div>
+          </div>
+          <div style="background: var(--bg-surface); padding: 12px 14px; border-radius: 6px; border: 1px solid var(--border-subtle);">
+            <div style="font-size: 11px; color: var(--text-subtle); text-transform: uppercase;">Train / Test Split Protocol</div>
+            <div style="font-size: 13px; font-weight: 500; margin-top: 4px;">
+              Stratified 70/30 Holdout (Seed = 42)
+            </div>
+          </div>
+          <div style="background: var(--bg-surface); padding: 12px 14px; border-radius: 6px; border: 1px solid var(--border-subtle);">
+            <div style="font-size: 11px; color: var(--text-subtle); text-transform: uppercase;">Preprocessing Strategy</div>
+            <div style="font-size: 13px; font-weight: 500; margin-top: 4px;">
+              Fitted strictly on X_train (No Test Leakage)
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selection Verdict Banner -->
+      <section style="background: rgba(56, 189, 248, 0.08); border-left: 4px solid var(--accent-primary); border-radius: 6px; padding: 16px 20px; margin-bottom: 24px;">
+        <div style="font-size: 12px; font-weight: 700; color: var(--accent-primary); text-transform: uppercase; letter-spacing: 0.5px;">Data-Driven Selection Verdict</div>
+        <p style="margin: 6px 0 0 0; font-size: 14px; color: var(--text-primary); line-height: 1.5;">
+          Top evaluated model by F1-score: Logistic Regression (Scaled L2) (F1=1.0). However, performance difference is small across [&#39;Random Forest (100 Trees Baseline)&#39;, &#39;XGBoost (Gradient Boosted Trees)&#39;] (difference &lt;= 0.02 on this benchmark test partition).
+        </p>
+      </section>
+
+      <!-- Comparison Metrics Table -->
+      <section class="card" style="margin-bottom: 24px;">
+        <h2 style="font-size: 16px; font-weight: 700; margin-bottom: 6px;">Empirical Metrics Comparison Table</h2>
+        <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 16px;">
+          All models evaluated on the identical holdout test split. Mathematical definitions: 
+          <code>FPR = FP / (FP + TN)</code> &bull; <code>FNR = FN / (FN + TP)</code>. No scores are fabricated.
+        </p>
+
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+            <thead>
+              <tr style="border-bottom: 2px solid var(--border-subtle); text-align: left; color: var(--text-muted); font-size: 11.5px; text-transform: uppercase;">
+                <th style="padding: 10px 12px;">Candidate Model</th>
+                <th style="padding: 10px 12px;">Model Type</th>
+                <th style="padding: 10px 12px;">Status</th>
+                <th style="padding: 10px 12px;">Accuracy</th>
+                <th style="padding: 10px 12px;">Precision</th>
+                <th style="padding: 10px 12px;">Recall</th>
+                <th style="padding: 10px 12px; color: var(--accent-primary);">F1-Score</th>
+                <th style="padding: 10px 12px;">ROC-AUC</th>
+                <th style="padding: 10px 12px;">FPR</th>
+                <th style="padding: 10px 12px;">FNR</th>
+                <th style="padding: 10px 12px;">Latency</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
+                <td style="padding: 12px; font-weight: 600;">
+                  Majority Class Baseline (Dummy)
+                  
+                </td>
+                <td style="padding: 12px; color: var(--text-muted); font-family: var(--font-mono); font-size: 11.5px;">baseline</td>
+                <td style="padding: 12px;">
+                  
+                    <span class="meta-badge" style="color: var(--threat-clean); border-color: var(--threat-clean-border);">EVALUATED</span>
+                  
+                </td>
+                <td style="padding: 12px; font-family: var(--font-mono);">0.5</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">0.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">0.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono); font-weight: 700; color: var(--accent-primary);">0.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">N/A</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">0.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">1.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono); font-size: 11.5px; color: var(--text-subtle);">0.87 ms</td>
+              </tr>
+              
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
+                <td style="padding: 12px; font-weight: 600;">
+                  Logistic Regression (Scaled L2)
+                  
+                </td>
+                <td style="padding: 12px; color: var(--text-muted); font-family: var(--font-mono); font-size: 11.5px;">linear</td>
+                <td style="padding: 12px;">
+                  
+                    <span class="meta-badge" style="color: var(--threat-clean); border-color: var(--threat-clean-border);">EVALUATED</span>
+                  
+                </td>
+                <td style="padding: 12px; font-family: var(--font-mono);">1.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">1.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">1.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono); font-weight: 700; color: var(--accent-primary);">1.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">1.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">0.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">0.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono); font-size: 11.5px; color: var(--text-subtle);">19.64 ms</td>
+              </tr>
+              
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
+                <td style="padding: 12px; font-weight: 600;">
+                  Random Forest (100 Trees Baseline)
+                  
+                    <span class="meta-badge" style="font-size: 10px; margin-left: 4px;">BASELINE</span>
+                  
+                </td>
+                <td style="padding: 12px; color: var(--text-muted); font-family: var(--font-mono); font-size: 11.5px;">ensemble_bagging</td>
+                <td style="padding: 12px;">
+                  
+                    <span class="meta-badge" style="color: var(--threat-clean); border-color: var(--threat-clean-border);">EVALUATED</span>
+                  
+                </td>
+                <td style="padding: 12px; font-family: var(--font-mono);">1.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">1.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">1.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono); font-weight: 700; color: var(--accent-primary);">1.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">1.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">0.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">0.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono); font-size: 11.5px; color: var(--text-subtle);">142.28 ms</td>
+              </tr>
+              
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
+                <td style="padding: 12px; font-weight: 600;">
+                  XGBoost (Gradient Boosted Trees)
+                  
+                </td>
+                <td style="padding: 12px; color: var(--text-muted); font-family: var(--font-mono); font-size: 11.5px;">ensemble_boosting</td>
+                <td style="padding: 12px;">
+                  
+                    <span class="meta-badge" style="color: var(--threat-clean); border-color: var(--threat-clean-border);">EVALUATED</span>
+                  
+                </td>
+                <td style="padding: 12px; font-family: var(--font-mono);">1.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">1.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">1.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono); font-weight: 700; color: var(--accent-primary);">1.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">1.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">0.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono);">0.0</td>
+                <td style="padding: 12px; font-family: var(--font-mono); font-size: 11.5px; color: var(--text-subtle);">342.08 ms</td>
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Methodological Caveats -->
+      <section style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 18px; font-size: 12.5px; color: var(--text-muted); line-height: 1.6;">
+        <strong style="color: var(--text-primary);">Academic & DFIR Methodological Disclaimer:</strong>
+        Model evaluation results reflect empirical measurement on the designated benchmark holdout dataset (200 curated multi-vector samples). 
+        A model demonstrating top F1-score on this partition does not constitute proof of universal superiority across arbitrary unknown distributions. 
+        In DFIR operations, ML outputs provide analytical prioritization and must always be supported by verifiable deterministic artifacts (cryptographic hashes, raw headers, and network flow records).
+      </section>
+
+    </main>
+  </body>
+</html>

@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% set active_page = "email" %}
+
+{% block title %}Email Forensics — Cyber Forensics Workstation{% endblock %}
+
+{% block breadcrumb %}
+  <a href="/dashboard" class="breadcrumb-link">Dashboard</a>
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+  <span>Email Forensics</span>
+{% endblock %}
+
+{% block content %}
+<div class="tool-page">
+  <div class="tool-page-header">
+    <div class="tool-page-icon tool-icon-email">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+        <polyline points="22,6 12,13 2,6"/>
+      </svg>
+    </div>
+    <div>
+      <h1 class="tool-page-title">Email Forensics</h1>
+      <p class="tool-page-subtitle">Analyze email headers, authentication mechanisms, and detect phishing indicators.</p>
+    </div>
+  </div>
+
+  <form method="POST" action="/analyze-email" enctype="multipart/form-data" onsubmit="return submitEmailInvestigation(this)">
+    <input type="hidden" id="email-source-input" name="email_source" value="auto_gmail">
+
+    <!-- Authorization -->
+    <div class="compliance-banner">
+      <label>
+        <input type="checkbox" id="email-consent" name="consent" value="yes" checked>
+        <span>
+          <strong>Authorization:</strong> I authorize local parsing of email data on this workstation for incident response. No data is sent externally.
+        </span>
+      </label>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="tab-strip">
+      <button type="button" class="tab-trigger email-tab-btn active" id="btn-email-auto_gmail" onclick="switchSubTab('email', 'auto_gmail')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Browser Session Extraction
+      </button>
+      <button type="button" class="tab-trigger email-tab-btn" id="btn-email-upload" onclick="switchSubTab('email', 'upload')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Upload File (.eml / .mbox / .zip)
+      </button>
+      <button type="button" class="tab-trigger email-tab-btn" id="btn-email-paste" onclick="switchSubTab('email', 'paste')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+        Paste Raw Headers
+      </button>
+    </div>
+
+    <!-- Tab 1: Auto Session Extraction -->
+    <div class="tab-pane email-pane active" id="pane-email-auto_gmail">
+      <div class="tool-info-card">
+        <div class="tool-info-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        </div>
+        <div class="tool-info-content">
+          <h3>Browser Session Extraction</h3>
+          <p>Extracts email records from active browser sessions. Works entirely offline without requiring API tokens or account credentials.</p>
+          <div style="margin-top: 14px; max-width: 300px;">
+            <label class="form-label" for="auto-limit-select">Scan Depth:</label>
+            <select id="auto-limit-select" name="email_limit" class="form-select">
+              <option value="25">Last 25 emails</option>
+              <option value="50" selected>Last 50 emails (Recommended)</option>
+              <option value="100">Last 100 emails</option>
+              <option value="0">All available emails</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="btn-email-submit">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Run Email Analysis
+      </button>
+    </div>
+
+    <!-- Tab 2: File Upload -->
+    <div class="tab-pane email-pane" id="pane-email-upload">
+      <div class="dropzone" id="email-dropzone" onclick="document.getElementById('email-file-input').click()">
+        <div class="dropzone-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <div class="dropzone-title">Drop email files here or click to browse</div>
+        <div class="dropzone-desc">Accepts <code>.eml</code>, <code>.msg</code>, <code>.mbox</code>, or <code>.zip</code> archives</div>
+      </div>
+      <input type="file" id="email-file-input" name="email_file" accept=".eml,.msg,.mbox,.zip" multiple style="display: none;">
+      <div class="file-staged-pill" id="email-staged-pill"></div>
+
+      <button type="submit" class="btn btn-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Analyze Uploaded File(s)
+      </button>
+    </div>
+
+    <!-- Tab 3: Paste Headers -->
+    <div class="tab-pane email-pane" id="pane-email-paste">
+      <div class="form-group">
+        <label class="form-label" for="email-raw-input">Paste Raw Email Headers:</label>
+        <textarea class="form-textarea" id="email-raw-input" name="email_raw" placeholder="Paste full email headers here (From, To, Subject, Received, Authentication-Results, etc.)"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Analyze Pasted Headers
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    setupDropzone('email-dropzone', 'email-file-input', 'email-staged-pill');
+  });
+
+  function submitEmailInvestigation(form) {
+    const consent = form.querySelector('#email-consent');
+    if (!consent || !consent.checked) {
+      alert('Authorization is required before processing.');
+      return false;
+    }
+    const source = document.getElementById('email-source-input').value;
+    if (source === 'upload') {
+      const fileInput = document.getElementById('email-file-input');
+      if (!fileInput.files.length) {
+        alert('Please select at least one email file.');
+        return false;
+      }
+    } else if (source === 'paste') {
+      const ta = document.getElementById('email-raw-input');
+      if (!ta.value.trim()) {
+        alert('Please paste email headers into the text area.');
+        return false;
+      }
+    }
+    const btn = form.querySelector('button[type="submit"]');
+    if (btn) {
+      btn.disabled = true;
+      btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="spin"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg> Processing...`;
+    }
+    return true;
+  }
+</script>
+{% endblock %}

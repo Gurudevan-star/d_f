@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Technical DFIR Report - CASE-2026-0001</title>
+  <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f8fafc; color: #1e293b; margin: 0; padding: 40px; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .header { border-bottom: 2px solid #2563eb; padding-bottom: 20px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: flex-end; }
+        .header h1 { margin: 0; color: #0f172a; font-size: 26px; font-weight: 700; }
+        .header .meta { color: #64748b; font-size: 13px; font-family: 'JetBrains Mono', Consolas, monospace; }
+        .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 24px; margin-bottom: 28px; box-shadow: 0 4px 16px rgba(0,0,0,0.04); }
+        .card h2 { color: #1d4ed8; font-size: 18px; margin-top: 0; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; font-weight: 600; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13.5px; }
+        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e2e8f0; color: #334155; }
+        th { background: #f1f5f9; color: #1e40af; font-weight: 600; text-transform: uppercase; font-size: 11.5px; letter-spacing: 0.5px; }
+        .badge-verified { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 11px; }
+        .badge-alert { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 11px; }
+        .timeline-item { border-left: 2px solid #2563eb; padding-left: 18px; margin-bottom: 16px; position: relative; }
+        .timeline-item::before { content: ''; position: absolute; left: -6px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: #2563eb; }
+        .timeline-ts { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 12px; color: #2563eb; font-weight: 600; }
+        .disclaimer-box { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 14px; margin-top: 20px; font-size: 12.5px; color: #92400e; border-radius: 4px; }
+        </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <div style="font-size: 11px; color: #38bdf8; letter-spacing: 1px; font-weight: bold; margin-bottom: 4px;">DIGITAL FORENSICS & INCIDENT RESPONSE DOSSIER</div>
+        <h1>Cross-Vector Cybercrime Evidence Report</h1>
+      </div>
+      <div class="meta">
+        <div>CASE ID: <strong>CASE-2026-0001</strong></div>
+        <div>REPORT GENERATED: 2026-09-25 05:31:55 UTC</div>
+        <div>STATUS: UNDER ACTIVE FORENSICS</div>
+      </div>
+    </div>
+
+    <!-- 1. Case Info -->
+    <div class="card">
+      <h2>1. Incident Overview & Case Registry</h2>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div><strong>Incident Category:</strong> Phishing</div>
+        <div><strong>Date Reported:</strong> 2026-08-01 10:20:00 UTC</div>
+      </div>
+      <p style="margin-top: 14px;"><strong>Incident Description:</strong><br>[SYNTHETIC DEMONSTRATION DATA] Automated end-to-end verification case simulating an urgent financial lure email, browser link traversal, and network destination telemetry.</p>
+      <p><strong>Investigator Notes:</strong><br><pre style='font-family: inherit; margin: 0; color: #94a3b8;'>All synthetic evidence is strictly isolated and clearly labeled. Demonstrates cross-vector fusion.</pre></p>
+    </div>
+
+    <!-- 2. Evidence Inventory & SHA-256 -->
+    <div class="card">
+      <h2>2. Evidence Custody & Cryptographic Hash Integrity</h2>
+      <p style="font-size: 13px; color: #94a3b8;">Original evidence preserved in immutable local vault; working copies analyzed.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Evidence ID</th>
+            <th>Filename</th>
+            <th>Original SHA-256 Bitstream Hash</th>
+            <th>Integrity Check</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>EV-2026-001</code></td>
+            <td>synthetic_phishing_email.eml</td>
+            <td><code style="font-size: 11px;">58c89e93d74c7a6a2d6097dfef08f72e35956e04aead3b1c91a5345aa382e7c7</code></td>
+            <td><span class="badge-verified">INTEGRITY VERIFIED</span></td>
+          </tr><tr>
+            <td><code>EV-2026-002</code></td>
+            <td>synthetic_browser_history.csv</td>
+            <td><code style="font-size: 11px;">ace4bf292cd09a82d89140e388b1e3a746d78a9802027a32d1d0c219878692a7</code></td>
+            <td><span class="badge-verified">INTEGRITY VERIFIED</span></td>
+          </tr><tr>
+            <td><code>EV-2026-003</code></td>
+            <td>synthetic_network_traffic.csv</td>
+            <td><code style="font-size: 11px;">6bd9dde8257f38d359c2917d099b7d57b58157898f87bb1c1885cdfefd88b4ef</code></td>
+            <td><span class="badge-verified">INTEGRITY VERIFIED</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="disclaimer-box">
+        <strong>Integrity Verification Disclaimer:</strong> Cryptographic SHA-256 hashing confirms bitstream preservation between initial acquisition and report compilation. Hashing demonstrates file integrity checking; it does not by itself establish legal chain-of-custody admissibility.
+      </div>
+    </div>
+
+    <!-- 3. AI Assessment & SHAP -->
+    <div class="card">
+      <h2>3. AI-Assisted Assessment & Explainable AI (SHAP)</h2>
+      <p style='color: #94a3b8;'>No AI inference assessment submitted for this case.</p>
+
+      <h3 style="color: #93c5fd; font-size: 14px; margin-top: 18px;">Live SHAP Feature Attribution (TreeExplainer)</h3>
+      <p style="font-size: 12.5px; color: #94a3b8;">Shows mathematically computed contribution of each feature towards the phishing prediction relative to baseline expectation (0.5).</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Forensic Feature</th>
+            <th>Observed Value</th>
+            <th>SHAP Delta</th>
+            <th>Contribution Impact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan='4' style='text-align: center; color: #94a3b8;'>SHAP feature contribution analysis pending evaluation or feature matrix submission.</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="color: #93c5fd; font-size: 14px; margin-top: 20px;">Rule/Feature-Based Forensic Reasoning</h3>
+      <ul>
+        
+      </ul>
+    </div>
+
+    <!-- 4. Cross-Artifact Correlation -->
+    <div class="card">
+      <h2>4. Cross-Artifact Correlation Matrix</h2>
+      <p style="font-size: 13px; color: #94a3b8;">Synthesizes relationships across Email, Browser history, Network flows, and DNS records.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Correlation ID</th>
+            <th>Rule Name</th>
+            <th>Correlated Entity</th>
+            <th>Evidence Linked</th>
+            <th>Forensic Significance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>CORR-2026-0001-001</code></td>
+            <td><strong>URL Correlation</strong></td>
+            <td><code>https://login-verify-secure-bank.net/account/login</code></td>
+            <td>EV-2026-001, EV-2026-002</td>
+            <td>A URL extracted from suspicious email (https://login-verify-secure-bank.net/account/login) was actively visited in browser history. This establishes direct victim interaction with the lure.</td>
+          </tr><tr>
+            <td><code>CORR-2026-0001-002</code></td>
+            <td><strong>Domain Correlation</strong></td>
+            <td><code>login-verify-secure-bank.net</code></td>
+            <td>EV-2026-001, EV-2026-002, EV-2026-003</td>
+            <td>Domain 'login-verify-secure-bank.net' was detected across multiple forensic vectors: [DNS_QUERY, DOMAIN_DETECTED, IP_DETECTED, NETWORK_CONNECTION, URL_EXTRACTED, URL_VISITED]. Confirms cross-vector consistency of suspicious host artifact.</td>
+          </tr><tr>
+            <td><code>CORR-2026-0001-003</code></td>
+            <td><strong>DNS-Network Correlation</strong></td>
+            <td><code>login-verify-secure-bank.net -> 8.8.8.8</code></td>
+            <td>EV-2026-003</td>
+            <td>DNS query for host 'login-verify-secure-bank.net' directly matches the target host in subsequent network connection flow to destination IP 8.8.8.8.</td>
+          </tr><tr>
+            <td><code>CORR-2026-0001-004</code></td>
+            <td><strong>DNS-Network Correlation</strong></td>
+            <td><code>login-verify-secure-bank.net -> 45.33.11.9</code></td>
+            <td>EV-2026-003</td>
+            <td>DNS query for host 'login-verify-secure-bank.net' directly matches the target host in subsequent network connection flow to destination IP 45.33.11.9.</td>
+          </tr><tr>
+            <td><code>CORR-2026-0001-005</code></td>
+            <td><strong>DNS-Network Correlation</strong></td>
+            <td><code>login-verify-secure-bank.net -> 45.33.11.9</code></td>
+            <td>EV-2026-003</td>
+            <td>DNS query for host 'login-verify-secure-bank.net' directly matches the target host in subsequent network connection flow to destination IP 45.33.11.9.</td>
+          </tr><tr>
+            <td><code>CORR-2026-0001-006</code></td>
+            <td><strong>Temporal Correlation</strong></td>
+            <td><code>135s delta (EMAIL_RECEIVED -> URL_VISITED)</code></td>
+            <td>EV-2026-001, EV-2026-002</td>
+            <td>Temporal proximity detected: URL_VISITED occurred 135s after email receipt (2026-08-01 10:00:00 UTC). Fits rapid phishing delivery and user interaction timeframe (window: 900s).</td>
+          </tr><tr>
+            <td><code>CORR-2026-0001-007</code></td>
+            <td><strong>Temporal Correlation</strong></td>
+            <td><code>190s delta (EMAIL_RECEIVED -> URL_VISITED)</code></td>
+            <td>EV-2026-001, EV-2026-002</td>
+            <td>Temporal proximity detected: URL_VISITED occurred 190s after email receipt (2026-08-01 10:00:00 UTC). Fits rapid phishing delivery and user interaction timeframe (window: 900s).</td>
+          </tr><tr>
+            <td><code>CORR-2026-0001-008</code></td>
+            <td><strong>Temporal Correlation</strong></td>
+            <td><code>134s delta (EMAIL_RECEIVED -> NETWORK_CONNECTION)</code></td>
+            <td>EV-2026-001, EV-2026-003</td>
+            <td>Temporal proximity detected: NETWORK_CONNECTION occurred 134s after email receipt (2026-08-01 10:00:00 UTC). Fits rapid phishing delivery and user interaction timeframe (window: 900s).</td>
+          </tr><tr>
+            <td><code>CORR-2026-0001-009</code></td>
+            <td><strong>Temporal Correlation</strong></td>
+            <td><code>135s delta (EMAIL_RECEIVED -> NETWORK_CONNECTION)</code></td>
+            <td>EV-2026-001, EV-2026-003</td>
+            <td>Temporal proximity detected: NETWORK_CONNECTION occurred 135s after email receipt (2026-08-01 10:00:00 UTC). Fits rapid phishing delivery and user interaction timeframe (window: 900s).</td>
+          </tr><tr>
+            <td><code>CORR-2026-0001-010</code></td>
+            <td><strong>Temporal Correlation</strong></td>
+            <td><code>190s delta (EMAIL_RECEIVED -> NETWORK_CONNECTION)</code></td>
+            <td>EV-2026-001, EV-2026-003</td>
+            <td>Temporal proximity detected: NETWORK_CONNECTION occurred 190s after email receipt (2026-08-01 10:00:00 UTC). Fits rapid phishing delivery and user interaction timeframe (window: 900s).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 5. Timeline -->
+    <div class="card">
+      <h2>5. Incident Chronological Timeline</h2>
+      <p style="font-size: 13px; color: #94a3b8;">Strictly reconstructed from observed timestamps. Missing timestamps explicitly designated.</p>
+      <div style="margin-top: 20px;">
+        <div class="timeline-item">
+          <div class="timeline-ts">2026-08-01 09:45:00 &bull; [URL_VISITED] &bull; EV-2026-002</div>
+          <div style="margin-top: 4px; font-size: 14px;">Browser visited URL: 'https://www.google.com/search?q=bank+login' (Title: 'Google Search') [Visits: 3]</div>
+        </div><div class="timeline-item">
+          <div class="timeline-ts">2026-08-01 09:45:00 &bull; [DOMAIN_DETECTED] &bull; EV-2026-002</div>
+          <div style="margin-top: 4px; font-size: 14px;">Host navigation domain observed in browser history: www.google.com</div>
+        </div><div class="timeline-item">
+          <div class="timeline-ts">2026-08-01 10:00:00 UTC &bull; [EMAIL_RECEIVED] &bull; EV-2026-001</div>
+          <div style="margin-top: 4px; font-size: 14px;">Email received from 'security-alert@bank-update.net' to 'victim@example-corp.com' with subject: 'Urgent: Verify your bank account immediately to prevent suspension'</div>
+        </div><div class="timeline-item">
+          <div class="timeline-ts">2026-08-01 10:00:00 UTC &bull; [DOMAIN_DETECTED] &bull; EV-2026-001</div>
+          <div style="margin-top: 4px; font-size: 14px;">Sender domain detected: security-alert@bank-update.net</div>
+        </div><div class="timeline-item">
+          <div class="timeline-ts">2026-08-01 10:00:00 UTC &bull; [IP_DETECTED] &bull; EV-2026-001</div>
+          <div style="margin-top: 4px; font-size: 14px;">Originating mail server IP identified: 45.33.11.9</div>
+        </div><div class="timeline-item">
+          <div class="timeline-ts">2026-08-01 10:00:00 UTC &bull; [URL_EXTRACTED] &bull; EV-2026-001</div>
+          <div style="margin-top: 4px; font-size: 14px;">URL extracted from email body: https://login-verify-secure-bank.net/account/login</div>
+        </div><div class="timeline-item">
+          <div class="timeline-ts">2026-08-01 10:00:00 UTC &bull; [DOMAIN_DETECTED] &bull; EV-2026-001</div>
+          <div style="margin-top: 4px; font-size: 14px;">Lure destination domain detected in email URL: login-verify-secure-bank.net</div>
+        </div><div class="timeline-item">
+          <div class="timeline-ts">2026-08-01 10:00:00 UTC &bull; [DOMAIN_DETECTED] &bull; EV-2026-001</div>
+          <div style="margin-top: 4px; font-size: 14px;">Header anomaly indicator: Reply-To address points to a different domain than sender</div>
+        </div><div class="timeline-item">
+          <div class="timeline-ts">2026-08-01 10:00:00 UTC &bull; [DOMAIN_DETECTED] &bull; EV-2026-001</div>
+          <div style="margin-top: 4px; font-size: 14px;">Header anomaly indicator: Sender / Reply-To domain mismatch</div>
+        </div><div class="timeline-item">
+          <div class="timeline-ts">2026-08-01 10:00:00 UTC &bull; [SUSPICIOUS_LANGUAGE] &bull; EV-2026-001</div>
+          <div style="margin-top: 4px; font-size: 14px;">Suspicious social-engineering language indicator: Urgency & phishing keywords detected: urgent, verify, bank, suspended</div>
+        </div><div class="timeline-item">
+          <div class="timeline-ts">2026-08-01 10:02:14 &bull; [DNS_QUERY] &bull; EV-2026-003</div>
+          <div style="margin-top: 4px; font-size: 14px;">DNS query resolved host: login-verify-secure-bank.net</div>
+        </div><div class="timeline-item">
+          <div class="timeline-ts">2026-08-01 10:02:14 &bull; [IP_DETECTED] &bull; EV-2026-003</div>
+          <div style="margin-top: 4px; font-size: 14px;">Network destination IP detected: 8.8.8.8</div>
+        </div><div class="timeline-item">
+          <div class="timeline-ts">2026-08-01 10:02:14 &bull; [NETWORK_CONNECTION] &bull; EV-2026-003</div>
+          <div style="margin-top: 4px; font-size: 14px;">DNS connection established to 8.8.8.8 (Host: 'login-verify-secure-bank.net')</div>
+        </div><div class="timeline-item">
+          <div class="timeline-ts">2026-08-01 10:02:15 &bull; [URL_VISITED] &bull; EV-2026-002</div>
+          <div style="margin-top: 4px; font-size: 14px;">Browser visited URL: 'https://login-verify-secure-bank.net/account/login' (Title: 'Bank Account Verification Portal') [Visits: 2]</div>
+        </div><div class="timeline-item">
+          <div class="timeline-ts">2026-08-01 10:02:15 &bull; [DOMAIN_DETECTED] &bull; EV-2026-002</div>
+          <div style="margin-top: 4px; font-size: 14px;">Host navigation domain observed in browser history: login-verify-secure-bank.net</div>
+        </div><div class="timeline-item">
+          <div class="timeline-ts">2026-08-01 10:02:15 &bull; [IP_DETECTED] &bull; EV-2026-003</div>
+          <div style="margin-top: 4px; font-size: 14px;">Network destination IP detected: 45.33.11.9</div>
+        </div><div class="timeline-item">
+          <div class="timeline-ts">2026-08-01 10:02:15 &bull; [NETWORK_CONNECTION] &bull; EV-2026-003</div>
+          <div style="margin-top: 4px; font-size: 14px;">HTTP connection established to 45.33.11.9 (Host: 'login-verify-secure-bank.net')</div>
+        </div><div class="timeline-item">
+          <div class="timeline-ts">2026-08-01 10:03:10 &bull; [URL_VISITED] &bull; EV-2026-002</div>
+          <div style="margin-top: 4px; font-size: 14px;">Browser visited URL: 'https://login-verify-secure-bank.net/success' (Title: 'Confirmation Page') [Visits: 1]</div>
+        </div><div class="timeline-item">
+          <div class="timeline-ts">2026-08-01 10:03:10 &bull; [DOMAIN_DETECTED] &bull; EV-2026-002</div>
+          <div style="margin-top: 4px; font-size: 14px;">Host navigation domain observed in browser history: login-verify-secure-bank.net</div>
+        </div><div class="timeline-item">
+          <div class="timeline-ts">2026-08-01 10:03:10 &bull; [IP_DETECTED] &bull; EV-2026-003</div>
+          <div style="margin-top: 4px; font-size: 14px;">Network destination IP detected: 45.33.11.9</div>
+        </div><div class="timeline-item">
+          <div class="timeline-ts">2026-08-01 10:03:10 &bull; [NETWORK_CONNECTION] &bull; EV-2026-003</div>
+          <div style="margin-top: 4px; font-size: 14px;">HTTPS connection established to 45.33.11.9 (Host: 'login-verify-secure-bank.net')</div>
+        </div>
+
+        
+      </div>
+    </div>
+
+    <!-- 6. Indicators of Compromise (IOCs) -->
+    <div class="card">
+      <h2>6. Extracted Indicators of Compromise (IOCs)</h2>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div>
+          <h4 style="color: #38bdf8; margin: 0 0 8px 0; font-size: 13px;">Domains & Hosts</h4>
+          <ul>
+            <li><code>login-verify-secure-bank.net</code></li><li><code>security-alert@bank-update.net</code></li><li><code>www.google.com</code></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="color: #38bdf8; margin: 0 0 8px 0; font-size: 13px;">IP Addresses</h4>
+          <ul>
+            <li><code>45.33.11.9</code></li><li><code>8.8.8.8</code></li>
+          </ul>
+        </div>
+      </div>
+      <div style="margin-top: 14px;">
+        <h4 style="color: #38bdf8; margin: 0 0 8px 0; font-size: 13px;">Observed URLs</h4>
+        <ul>
+          <li><code>https://login-verify-secure-bank.net/account/login</code></li><li><code>https://login-verify-secure-bank.net/success</code></li><li><code>https://www.google.com/search?q=bank+login</code></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 7. Limitations & Sign-off -->
+    <div class="card">
+      <h2>7. Technical Limitations & Analyst Attestation</h2>
+      <ul style="font-size: 13px; line-height: 1.6; color: #94a3b8;">
+        <li><strong>AI Analytical Role:</strong> The AI assessment is an investigative decision-support tool. It detects probabilistic indicators and does not constitute absolute proof of criminal malice or attribution.</li>
+        <li><strong>Telemetry Completeness:</strong> Encrypted browser sessions or missing network flows may prevent detection of secondary payload downloads.</li>
+        <li><strong>Admissibility:</strong> This report records technical observations and file integrity verification; it does not replace formal legal testimony.</li>
+      </ul>
+      <div style="margin-top: 30px; display: flex; justify-content: space-between; border-top: 1px solid #283548; padding-top: 20px;">
+        <div>
+          <div>Lead Digital Forensics Investigator</div>
+          <div style="margin-top: 30px; font-family: monospace; color: #38bdf8;">[DIGITALLY SIGNED VIA LOCAL DFIR ENGINE]</div>
+        </div>
+        <div>
+          <div>Verification Timestamp</div>
+          <div style="margin-top: 30px; font-family: monospace; color: #94a3b8;">2026-09-25 05:31:55 UTC</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
